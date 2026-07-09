@@ -1396,408 +1396,7 @@
                     "[SUCCESS] Pipeline status: green."
                   ]
                 },
-                "children": [
-                  {
-                    "id": "node_2_1_1_1_1",
-                    "name": "Фрагмент_узла_КР_04_A.pdf",
-                    "type": "pdf",
-                    "size": 620000,
-                    "pipeline_status": {
-                      "unpack": "green",
-                      "read": "loading",
-                      "check": "gray"
-                    },
-                    "ai_metadata": {
-                      "detected_type": "Фрагмент чертежа с частичным OCR",
-                      "confidence": 72,
-                      "error_message": "Текстовые подписи распознаны частично."
-                    },
-                    "metadata_details": {
-                      "sourceType": "Фрагмент PDF",
-                      "authorName": "Смирнов Кирилл Андреевич",
-                      "authorRole": "estimator",
-                      "uploadDate": "26.02.2026 09:16",
-                      "originalComment": "Фрагмент листа для уточнения сметной позиции.",
-                      "comments": [],
-                      "crossLinks": [
-                        {
-                          "text": "Задание на АСОР Бриз Корпус 19",
-                          "status": "green",
-                          "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
-                        },
-                        {
-                          "text": "Пакет сметных расчетов РСС",
-                          "status": "green",
-                          "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
-                        }
-                      ],
-                      "logs": [
-                        {
-                          "time": "12.05 12:16:02",
-                          "stage": "Распаковка",
-                          "status": "green",
-                          "text": "Файл принят в структуру вложений."
-                        },
-                        {
-                          "time": "12.05 12:16:06",
-                          "stage": "Чтение",
-                          "status": "loading",
-                          "text": "Документ находится в процессе обработки, следующий этап ожидает результата."
-                        }
-                      ],
-                      "compliance": [
-                        {
-                          "text": "Соответствие пакету комплектности проекта",
-                          "status": "green"
-                        }
-                      ],
-                      "pipelineTime": "2.5",
-                      "textChunks": "6",
-                      "llmModel": "Gemini 2.5 Flash",
-                      "embeddingLogs": [
-                        "[INFO] TreeMock: node inserted into demo state.",
-                        "[INFO] Parser: 6 chunks prepared.",
-                        "[INFO] Pipeline status: loading."
-                      ]
-                    },
-                    "children": null,
-                    "filter_metadata": {
-                      "schema_version": 1,
-                      "status": {
-                        "overall": "loading",
-                        "colors": [
-                          "green",
-                          "loading",
-                          "gray"
-                        ],
-                        "has_error": false,
-                        "has_warning": false,
-                        "is_processing": true,
-                        "is_success": false,
-                        "is_pending": true
-                      },
-                      "pipeline": {
-                        "stages": [
-                          {
-                            "key": "unpack",
-                            "code": "Р",
-                            "label": "Распаковка",
-                            "status": "green",
-                            "is_error": false,
-                            "is_warning": false,
-                            "is_processing": false,
-                            "is_pending": false,
-                            "is_success": true
-                          },
-                          {
-                            "key": "read",
-                            "code": "Ч",
-                            "label": "Чтение",
-                            "status": "loading",
-                            "is_error": false,
-                            "is_warning": false,
-                            "is_processing": true,
-                            "is_pending": false,
-                            "is_success": false
-                          },
-                          {
-                            "key": "check",
-                            "code": "К",
-                            "label": "Комплектность",
-                            "status": "gray",
-                            "is_error": false,
-                            "is_warning": false,
-                            "is_processing": false,
-                            "is_pending": true,
-                            "is_success": false
-                          }
-                        ],
-                        "error_stages": [],
-                        "warning_stages": [],
-                        "processing_stages": [
-                          "read"
-                        ],
-                        "pending_stages": [
-                          "check"
-                        ],
-                        "problem_stages": []
-                      },
-                      "semantic_type": {
-                        "key": "working_docs",
-                        "label": "Рабочая документация",
-                        "detected_label": "Фрагмент чертежа с частичным OCR",
-                        "source": "ai_metadata.detected_type"
-                      },
-                      "uploaded_by": {
-                        "full_name": "Смирнов Кирилл Андреевич",
-                        "short_name": "Смирнов К.А.",
-                        "filter_key": "смирнов кирилл андреевич",
-                        "source": "metadata_details.authorName"
-                      },
-                      "technical_format": {
-                        "extension": "pdf",
-                        "category": "final_document",
-                        "label": "PDF документ",
-                        "is_container": false,
-                        "is_archive": false,
-                        "is_mail": false,
-                        "is_folder": false,
-                        "is_final_document": true,
-                        "is_readable_document": true
-                      },
-                      "tree_context": {
-                        "depth": 4,
-                        "order_index": 0,
-                        "parent_id": "node_2_1_1_1",
-                        "ancestor_ids": [
-                          "node_2",
-                          "node_2_1",
-                          "node_2_1_1",
-                          "node_2_1_1_1"
-                        ],
-                        "ancestor_names": [
-                          "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip",
-                          "01_Технические_данные.zip",
-                          "Раздел_КР.zip",
-                          "Чертежи_КР_лист_04.pdf"
-                        ],
-                        "path_ids": [
-                          "node_2",
-                          "node_2_1",
-                          "node_2_1_1",
-                          "node_2_1_1_1",
-                          "node_2_1_1_1_1"
-                        ],
-                        "path_names": [
-                          "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip",
-                          "01_Технические_данные.zip",
-                          "Раздел_КР.zip",
-                          "Чертежи_КР_лист_04.pdf",
-                          "Фрагмент_узла_КР_04_A.pdf"
-                        ],
-                        "path_label": "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip / 01_Технические_данные.zip / Раздел_КР.zip / Чертежи_КР_лист_04.pdf / Фрагмент_узла_КР_04_A.pdf",
-                        "has_children": false
-                      },
-                      "filter_flags": {
-                        "include_for_status_filter": true,
-                        "include_for_pipeline_filter": true,
-                        "include_for_semantic_filter": true,
-                        "include_for_uploader_filter": true,
-                        "include_for_format_filter": true,
-                        "expand_ancestors_on_match": [
-                          "node_2",
-                          "node_2_1",
-                          "node_2_1_1",
-                          "node_2_1_1_1"
-                        ]
-                      }
-                    }
-                  },
-                  {
-                    "id": "node_2_1_1_1_2",
-                    "name": "Фрагмент_узла_КР_04_B.jpg",
-                    "type": "jpg",
-                    "size": 540000,
-                    "pipeline_status": {
-                      "unpack": "green",
-                      "read": "yellow",
-                      "check": "gray"
-                    },
-                    "ai_metadata": {
-                      "detected_type": "Фрагмент чертежа / изображение",
-                      "confidence": 69,
-                      "error_message": "Часть размеров распознана неуверенно, требуется контроль."
-                    },
-                    "metadata_details": {
-                      "sourceType": "Рабочая документация",
-                      "authorName": "Смирнов Кирилл Андреевич",
-                      "authorRole": "estimator",
-                      "uploadDate": "26.02.2026 09:23",
-                      "originalComment": "JPG-фрагмент узла КР-04 для проверки OCR на изображениях.",
-                      "comments": [
-                        {
-                          "author": "Смирнов Кирилл Андреевич",
-                          "date": "26.02.2026 09:23",
-                          "text": "JPG-фрагмент узла КР-04 для проверки OCR на изображениях."
-                        }
-                      ],
-                      "crossLinks": [
-                        {
-                          "text": "Задание на АСОР Бриз Корпус 19",
-                          "status": "green",
-                          "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
-                        },
-                        {
-                          "text": "Пакет сметных расчетов РСС",
-                          "status": "green",
-                          "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
-                        }
-                      ],
-                      "logs": [
-                        {
-                          "time": "12.05 12:16:02",
-                          "stage": "Распаковка",
-                          "status": "green",
-                          "text": "Файл принят в структуру вложений."
-                        },
-                        {
-                          "time": "12.05 12:16:06",
-                          "stage": "Чтение",
-                          "status": "yellow",
-                          "text": "Документ обработан с предупреждениями, требуется выборочная проверка."
-                        }
-                      ],
-                      "compliance": [
-                        {
-                          "text": "Соответствие пакету комплектности проекта",
-                          "status": "green"
-                        }
-                      ],
-                      "pipelineTime": "2.9",
-                      "textChunks": "4",
-                      "llmModel": "Gemini 2.5 Flash",
-                      "embeddingLogs": [
-                        "[INFO] TreeMock: node inserted into demo state.",
-                        "[INFO] Parser: 4 chunks prepared.",
-                        "[INFO] Pipeline status: yellow."
-                      ]
-                    },
-                    "children": null,
-                    "filter_metadata": {
-                      "schema_version": 1,
-                      "status": {
-                        "overall": "yellow",
-                        "colors": [
-                          "green",
-                          "yellow",
-                          "gray"
-                        ],
-                        "has_error": false,
-                        "has_warning": true,
-                        "is_processing": false,
-                        "is_success": false,
-                        "is_pending": true
-                      },
-                      "pipeline": {
-                        "stages": [
-                          {
-                            "key": "unpack",
-                            "code": "Р",
-                            "label": "Распаковка",
-                            "status": "green",
-                            "is_error": false,
-                            "is_warning": false,
-                            "is_processing": false,
-                            "is_pending": false,
-                            "is_success": true
-                          },
-                          {
-                            "key": "read",
-                            "code": "Ч",
-                            "label": "Чтение",
-                            "status": "yellow",
-                            "is_error": false,
-                            "is_warning": true,
-                            "is_processing": false,
-                            "is_pending": false,
-                            "is_success": false
-                          },
-                          {
-                            "key": "check",
-                            "code": "К",
-                            "label": "Комплектность",
-                            "status": "gray",
-                            "is_error": false,
-                            "is_warning": false,
-                            "is_processing": false,
-                            "is_pending": true,
-                            "is_success": false
-                          }
-                        ],
-                        "error_stages": [],
-                        "warning_stages": [
-                          "read"
-                        ],
-                        "processing_stages": [],
-                        "pending_stages": [
-                          "check"
-                        ],
-                        "problem_stages": [
-                          "read"
-                        ]
-                      },
-                      "semantic_type": {
-                        "key": "working_docs",
-                        "label": "Рабочая документация",
-                        "detected_label": "Фрагмент чертежа / изображение",
-                        "source": "ai_metadata.detected_type"
-                      },
-                      "uploaded_by": {
-                        "full_name": "Смирнов Кирилл Андреевич",
-                        "short_name": "Смирнов К.А.",
-                        "filter_key": "смирнов кирилл андреевич",
-                        "source": "metadata_details.authorName"
-                      },
-                      "technical_format": {
-                        "extension": "jpg",
-                        "category": "final_document",
-                        "label": "Изображение / скан",
-                        "is_container": false,
-                        "is_archive": false,
-                        "is_mail": false,
-                        "is_folder": false,
-                        "is_final_document": true,
-                        "is_readable_document": true
-                      },
-                      "tree_context": {
-                        "depth": 4,
-                        "order_index": 1,
-                        "parent_id": "node_2_1_1_1",
-                        "ancestor_ids": [
-                          "node_2",
-                          "node_2_1",
-                          "node_2_1_1",
-                          "node_2_1_1_1"
-                        ],
-                        "ancestor_names": [
-                          "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip",
-                          "01_Технические_данные.zip",
-                          "Раздел_КР.zip",
-                          "Чертежи_КР_лист_04.pdf"
-                        ],
-                        "path_ids": [
-                          "node_2",
-                          "node_2_1",
-                          "node_2_1_1",
-                          "node_2_1_1_1",
-                          "node_2_1_1_1_2"
-                        ],
-                        "path_names": [
-                          "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip",
-                          "01_Технические_данные.zip",
-                          "Раздел_КР.zip",
-                          "Чертежи_КР_лист_04.pdf",
-                          "Фрагмент_узла_КР_04_B.jpg"
-                        ],
-                        "path_label": "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip / 01_Технические_данные.zip / Раздел_КР.zip / Чертежи_КР_лист_04.pdf / Фрагмент_узла_КР_04_B.jpg",
-                        "has_children": false
-                      },
-                      "filter_flags": {
-                        "include_for_status_filter": true,
-                        "include_for_pipeline_filter": true,
-                        "include_for_semantic_filter": true,
-                        "include_for_uploader_filter": true,
-                        "include_for_format_filter": true,
-                        "expand_ancestors_on_match": [
-                          "node_2",
-                          "node_2_1",
-                          "node_2_1_1",
-                          "node_2_1_1_1"
-                        ]
-                      }
-                    }
-                  }
-                ],
+                "children": null,
                 "filter_metadata": {
                   "schema_version": 1,
                   "status": {
@@ -1869,11 +1468,11 @@
                     "extension": "pdf",
                     "category": "final_document",
                     "label": "PDF документ",
-                    "is_container": true,
+                    "is_container": false,
                     "is_archive": false,
                     "is_mail": false,
                     "is_folder": false,
-                    "is_final_document": false,
+                    "is_final_document": true,
                     "is_readable_document": true
                   },
                   "tree_context": {
@@ -1903,7 +1502,397 @@
                       "Чертежи_КР_лист_04.pdf"
                     ],
                     "path_label": "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip / 01_Технические_данные.zip / Раздел_КР.zip / Чертежи_КР_лист_04.pdf",
-                    "has_children": true
+                    "has_children": false
+                  },
+                  "filter_flags": {
+                    "include_for_status_filter": true,
+                    "include_for_pipeline_filter": true,
+                    "include_for_semantic_filter": true,
+                    "include_for_uploader_filter": true,
+                    "include_for_format_filter": true,
+                    "expand_ancestors_on_match": [
+                      "node_2",
+                      "node_2_1",
+                      "node_2_1_1"
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "node_2_1_1_1_1",
+                "name": "Фрагмент_узла_КР_04_A.pdf",
+                "type": "pdf",
+                "size": 620000,
+                "pipeline_status": {
+                  "unpack": "green",
+                  "read": "loading",
+                  "check": "gray"
+                },
+                "ai_metadata": {
+                  "detected_type": "Фрагмент чертежа с частичным OCR",
+                  "confidence": 72,
+                  "error_message": "Текстовые подписи распознаны частично."
+                },
+                "metadata_details": {
+                  "sourceType": "Фрагмент PDF",
+                  "authorName": "Смирнов Кирилл Андреевич",
+                  "authorRole": "estimator",
+                  "uploadDate": "26.02.2026 09:16",
+                  "originalComment": "Фрагмент листа для уточнения сметной позиции.",
+                  "comments": [],
+                  "crossLinks": [
+                    {
+                      "text": "Задание на АСОР Бриз Корпус 19",
+                      "status": "green",
+                      "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+                    },
+                    {
+                      "text": "Пакет сметных расчетов РСС",
+                      "status": "green",
+                      "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+                    }
+                  ],
+                  "logs": [
+                    {
+                      "time": "12.05 12:16:02",
+                      "stage": "Распаковка",
+                      "status": "green",
+                      "text": "Файл принят в структуру вложений."
+                    },
+                    {
+                      "time": "12.05 12:16:06",
+                      "stage": "Чтение",
+                      "status": "loading",
+                      "text": "Документ находится в процессе обработки, следующий этап ожидает результата."
+                    }
+                  ],
+                  "compliance": [
+                    {
+                      "text": "Соответствие пакету комплектности проекта",
+                      "status": "green"
+                    }
+                  ],
+                  "pipelineTime": "2.5",
+                  "textChunks": "6",
+                  "llmModel": "Gemini 2.5 Flash",
+                  "embeddingLogs": [
+                    "[INFO] TreeMock: node inserted into demo state.",
+                    "[INFO] Parser: 6 chunks prepared.",
+                    "[INFO] Pipeline status: loading."
+                  ]
+                },
+                "children": null,
+                "filter_metadata": {
+                  "schema_version": 1,
+                  "status": {
+                    "overall": "loading",
+                    "colors": [
+                      "green",
+                      "loading",
+                      "gray"
+                    ],
+                    "has_error": false,
+                    "has_warning": false,
+                    "is_processing": true,
+                    "is_success": false,
+                    "is_pending": true
+                  },
+                  "pipeline": {
+                    "stages": [
+                      {
+                        "key": "unpack",
+                        "code": "Р",
+                        "label": "Распаковка",
+                        "status": "green",
+                        "is_error": false,
+                        "is_warning": false,
+                        "is_processing": false,
+                        "is_pending": false,
+                        "is_success": true
+                      },
+                      {
+                        "key": "read",
+                        "code": "Ч",
+                        "label": "Чтение",
+                        "status": "loading",
+                        "is_error": false,
+                        "is_warning": false,
+                        "is_processing": true,
+                        "is_pending": false,
+                        "is_success": false
+                      },
+                      {
+                        "key": "check",
+                        "code": "К",
+                        "label": "Комплектность",
+                        "status": "gray",
+                        "is_error": false,
+                        "is_warning": false,
+                        "is_processing": false,
+                        "is_pending": true,
+                        "is_success": false
+                      }
+                    ],
+                    "error_stages": [],
+                    "warning_stages": [],
+                    "processing_stages": [
+                      "read"
+                    ],
+                    "pending_stages": [
+                      "check"
+                    ],
+                    "problem_stages": []
+                  },
+                  "semantic_type": {
+                    "key": "working_docs",
+                    "label": "Рабочая документация",
+                    "detected_label": "Фрагмент чертежа с частичным OCR",
+                    "source": "ai_metadata.detected_type"
+                  },
+                  "uploaded_by": {
+                    "full_name": "Смирнов Кирилл Андреевич",
+                    "short_name": "Смирнов К.А.",
+                    "filter_key": "смирнов кирилл андреевич",
+                    "source": "metadata_details.authorName"
+                  },
+                  "technical_format": {
+                    "extension": "pdf",
+                    "category": "final_document",
+                    "label": "PDF документ",
+                    "is_container": false,
+                    "is_archive": false,
+                    "is_mail": false,
+                    "is_folder": false,
+                    "is_final_document": true,
+                    "is_readable_document": true
+                  },
+                  "tree_context": {
+                    "depth": 3,
+                    "order_index": 1,
+                    "parent_id": "node_2_1_1",
+                    "ancestor_ids": [
+                      "node_2",
+                      "node_2_1",
+                      "node_2_1_1"
+                    ],
+                    "ancestor_names": [
+                      "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip",
+                      "01_Технические_данные.zip",
+                      "Раздел_КР.zip"
+                    ],
+                    "path_ids": [
+                      "node_2",
+                      "node_2_1",
+                      "node_2_1_1",
+                      "node_2_1_1_1_1"
+                    ],
+                    "path_names": [
+                      "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip",
+                      "01_Технические_данные.zip",
+                      "Раздел_КР.zip",
+                      "Фрагмент_узла_КР_04_A.pdf"
+                    ],
+                    "path_label": "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip / 01_Технические_данные.zip / Раздел_КР.zip / Фрагмент_узла_КР_04_A.pdf",
+                    "has_children": false
+                  },
+                  "filter_flags": {
+                    "include_for_status_filter": true,
+                    "include_for_pipeline_filter": true,
+                    "include_for_semantic_filter": true,
+                    "include_for_uploader_filter": true,
+                    "include_for_format_filter": true,
+                    "expand_ancestors_on_match": [
+                      "node_2",
+                      "node_2_1",
+                      "node_2_1_1"
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "node_2_1_1_1_2",
+                "name": "Фрагмент_узла_КР_04_B.jpg",
+                "type": "jpg",
+                "size": 540000,
+                "pipeline_status": {
+                  "unpack": "green",
+                  "read": "yellow",
+                  "check": "gray"
+                },
+                "ai_metadata": {
+                  "detected_type": "Фрагмент чертежа / изображение",
+                  "confidence": 69,
+                  "error_message": "Часть размеров распознана неуверенно, требуется контроль."
+                },
+                "metadata_details": {
+                  "sourceType": "Рабочая документация",
+                  "authorName": "Смирнов Кирилл Андреевич",
+                  "authorRole": "estimator",
+                  "uploadDate": "26.02.2026 09:23",
+                  "originalComment": "JPG-фрагмент узла КР-04 для проверки OCR на изображениях.",
+                  "comments": [
+                    {
+                      "author": "Смирнов Кирилл Андреевич",
+                      "date": "26.02.2026 09:23",
+                      "text": "JPG-фрагмент узла КР-04 для проверки OCR на изображениях."
+                    }
+                  ],
+                  "crossLinks": [
+                    {
+                      "text": "Задание на АСОР Бриз Корпус 19",
+                      "status": "green",
+                      "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+                    },
+                    {
+                      "text": "Пакет сметных расчетов РСС",
+                      "status": "green",
+                      "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+                    }
+                  ],
+                  "logs": [
+                    {
+                      "time": "12.05 12:16:02",
+                      "stage": "Распаковка",
+                      "status": "green",
+                      "text": "Файл принят в структуру вложений."
+                    },
+                    {
+                      "time": "12.05 12:16:06",
+                      "stage": "Чтение",
+                      "status": "yellow",
+                      "text": "Документ обработан с предупреждениями, требуется выборочная проверка."
+                    }
+                  ],
+                  "compliance": [
+                    {
+                      "text": "Соответствие пакету комплектности проекта",
+                      "status": "green"
+                    }
+                  ],
+                  "pipelineTime": "2.9",
+                  "textChunks": "4",
+                  "llmModel": "Gemini 2.5 Flash",
+                  "embeddingLogs": [
+                    "[INFO] TreeMock: node inserted into demo state.",
+                    "[INFO] Parser: 4 chunks prepared.",
+                    "[INFO] Pipeline status: yellow."
+                  ]
+                },
+                "children": null,
+                "filter_metadata": {
+                  "schema_version": 1,
+                  "status": {
+                    "overall": "yellow",
+                    "colors": [
+                      "green",
+                      "yellow",
+                      "gray"
+                    ],
+                    "has_error": false,
+                    "has_warning": true,
+                    "is_processing": false,
+                    "is_success": false,
+                    "is_pending": true
+                  },
+                  "pipeline": {
+                    "stages": [
+                      {
+                        "key": "unpack",
+                        "code": "Р",
+                        "label": "Распаковка",
+                        "status": "green",
+                        "is_error": false,
+                        "is_warning": false,
+                        "is_processing": false,
+                        "is_pending": false,
+                        "is_success": true
+                      },
+                      {
+                        "key": "read",
+                        "code": "Ч",
+                        "label": "Чтение",
+                        "status": "yellow",
+                        "is_error": false,
+                        "is_warning": true,
+                        "is_processing": false,
+                        "is_pending": false,
+                        "is_success": false
+                      },
+                      {
+                        "key": "check",
+                        "code": "К",
+                        "label": "Комплектность",
+                        "status": "gray",
+                        "is_error": false,
+                        "is_warning": false,
+                        "is_processing": false,
+                        "is_pending": true,
+                        "is_success": false
+                      }
+                    ],
+                    "error_stages": [],
+                    "warning_stages": [
+                      "read"
+                    ],
+                    "processing_stages": [],
+                    "pending_stages": [
+                      "check"
+                    ],
+                    "problem_stages": [
+                      "read"
+                    ]
+                  },
+                  "semantic_type": {
+                    "key": "working_docs",
+                    "label": "Рабочая документация",
+                    "detected_label": "Фрагмент чертежа / изображение",
+                    "source": "ai_metadata.detected_type"
+                  },
+                  "uploaded_by": {
+                    "full_name": "Смирнов Кирилл Андреевич",
+                    "short_name": "Смирнов К.А.",
+                    "filter_key": "смирнов кирилл андреевич",
+                    "source": "metadata_details.authorName"
+                  },
+                  "technical_format": {
+                    "extension": "jpg",
+                    "category": "final_document",
+                    "label": "Изображение / скан",
+                    "is_container": false,
+                    "is_archive": false,
+                    "is_mail": false,
+                    "is_folder": false,
+                    "is_final_document": true,
+                    "is_readable_document": true
+                  },
+                  "tree_context": {
+                    "depth": 3,
+                    "order_index": 2,
+                    "parent_id": "node_2_1_1",
+                    "ancestor_ids": [
+                      "node_2",
+                      "node_2_1",
+                      "node_2_1_1"
+                    ],
+                    "ancestor_names": [
+                      "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip",
+                      "01_Технические_данные.zip",
+                      "Раздел_КР.zip"
+                    ],
+                    "path_ids": [
+                      "node_2",
+                      "node_2_1",
+                      "node_2_1_1",
+                      "node_2_1_1_1_2"
+                    ],
+                    "path_names": [
+                      "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip",
+                      "01_Технические_данные.zip",
+                      "Раздел_КР.zip",
+                      "Фрагмент_узла_КР_04_B.jpg"
+                    ],
+                    "path_label": "Пакет_ТДУ_и_ведомостей_Бриз_К19.zip / 01_Технические_данные.zip / Раздел_КР.zip / Фрагмент_узла_КР_04_B.jpg",
+                    "has_children": false
                   },
                   "filter_flags": {
                     "include_for_status_filter": true,
@@ -2074,7 +2063,7 @@
                   },
                   "tree_context": {
                     "depth": 3,
-                    "order_index": 1,
+                    "order_index": 3,
                     "parent_id": "node_2_1_1",
                     "ancestor_ids": [
                       "node_2",
@@ -3456,380 +3445,7 @@
         "[ERROR] Pipeline status: red."
       ]
     },
-    "children": [
-      {
-        "id": "node_4_1",
-        "name": "Лист_проверки_объемов.pdf",
-        "type": "pdf",
-        "size": 860000,
-        "pipeline_status": {
-          "unpack": "green",
-          "read": "green",
-          "check": "yellow"
-        },
-        "ai_metadata": {
-          "detected_type": "Лист проверки объемов",
-          "confidence": 90,
-          "error_message": "Требуется подтверждение ответственного сметчика."
-        },
-        "metadata_details": {
-          "sourceType": "Проверочный лист",
-          "authorName": "Мустафаева Эльвина Сейрановна",
-          "authorRole": "contractor",
-          "uploadDate": "26.02.2026 10:07",
-          "originalComment": "Пояснение к спорным позициям ВОР.",
-          "comments": [
-            {
-              "author": "Мустафаева Эльвина Сейрановна",
-              "date": "26.02.2026 10:07",
-              "text": "Пояснение к спорным позициям ВОР."
-            }
-          ],
-          "crossLinks": [
-            {
-              "text": "Задание на АСОР Бриз Корпус 19",
-              "status": "green",
-              "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
-            },
-            {
-              "text": "Пакет сметных расчетов РСС",
-              "status": "green",
-              "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
-            }
-          ],
-          "logs": [
-            {
-              "time": "12.05 12:16:02",
-              "stage": "Распаковка",
-              "status": "green",
-              "text": "Файл принят в структуру вложений."
-            },
-            {
-              "time": "12.05 12:16:06",
-              "stage": "Чтение",
-              "status": "yellow",
-              "text": "Документ обработан с предупреждениями, требуется выборочная проверка."
-            }
-          ],
-          "compliance": [
-            {
-              "text": "Соответствие пакету комплектности проекта",
-              "status": "green"
-            }
-          ],
-          "pipelineTime": "2.2",
-          "textChunks": "16",
-          "llmModel": "Gemini 2.5 Flash",
-          "embeddingLogs": [
-            "[INFO] TreeMock: node inserted into demo state.",
-            "[INFO] Parser: 16 chunks prepared.",
-            "[INFO] Pipeline status: yellow."
-          ]
-        },
-        "children": null,
-        "filter_metadata": {
-          "schema_version": 1,
-          "status": {
-            "overall": "yellow",
-            "colors": [
-              "green",
-              "yellow"
-            ],
-            "has_error": false,
-            "has_warning": true,
-            "is_processing": false,
-            "is_success": false,
-            "is_pending": false
-          },
-          "pipeline": {
-            "stages": [
-              {
-                "key": "unpack",
-                "code": "Р",
-                "label": "Распаковка",
-                "status": "green",
-                "is_error": false,
-                "is_warning": false,
-                "is_processing": false,
-                "is_pending": false,
-                "is_success": true
-              },
-              {
-                "key": "read",
-                "code": "Ч",
-                "label": "Чтение",
-                "status": "green",
-                "is_error": false,
-                "is_warning": false,
-                "is_processing": false,
-                "is_pending": false,
-                "is_success": true
-              },
-              {
-                "key": "check",
-                "code": "К",
-                "label": "Комплектность",
-                "status": "yellow",
-                "is_error": false,
-                "is_warning": true,
-                "is_processing": false,
-                "is_pending": false,
-                "is_success": false
-              }
-            ],
-            "error_stages": [],
-            "warning_stages": [
-              "check"
-            ],
-            "processing_stages": [],
-            "pending_stages": [],
-            "problem_stages": [
-              "check"
-            ]
-          },
-          "semantic_type": {
-            "key": "other",
-            "label": "Другое",
-            "detected_label": "Лист проверки объемов",
-            "source": "ai_metadata.detected_type"
-          },
-          "uploaded_by": {
-            "full_name": "Мустафаева Эльвина Сейрановна",
-            "short_name": "Мустафаева Э.С.",
-            "filter_key": "мустафаева эльвина сейрановна",
-            "source": "metadata_details.authorName"
-          },
-          "technical_format": {
-            "extension": "pdf",
-            "category": "final_document",
-            "label": "PDF документ",
-            "is_container": false,
-            "is_archive": false,
-            "is_mail": false,
-            "is_folder": false,
-            "is_final_document": true,
-            "is_readable_document": true
-          },
-          "tree_context": {
-            "depth": 1,
-            "order_index": 0,
-            "parent_id": "node_4",
-            "ancestor_ids": [
-              "node_4"
-            ],
-            "ancestor_names": [
-              "Ведомость_объемов_работ_К19.xlsx"
-            ],
-            "path_ids": [
-              "node_4",
-              "node_4_1"
-            ],
-            "path_names": [
-              "Ведомость_объемов_работ_К19.xlsx",
-              "Лист_проверки_объемов.pdf"
-            ],
-            "path_label": "Ведомость_объемов_работ_К19.xlsx / Лист_проверки_объемов.pdf",
-            "has_children": false
-          },
-          "filter_flags": {
-            "include_for_status_filter": true,
-            "include_for_pipeline_filter": true,
-            "include_for_semantic_filter": true,
-            "include_for_uploader_filter": true,
-            "include_for_format_filter": true,
-            "expand_ancestors_on_match": [
-              "node_4"
-            ]
-          }
-        }
-      },
-      {
-        "id": "node_4_2",
-        "name": "Протокол_разногласий_по_объемам.docx",
-        "type": "docx",
-        "size": 680000,
-        "pipeline_status": {
-          "unpack": "green",
-          "read": "green",
-          "check": "red"
-        },
-        "ai_metadata": {
-          "detected_type": "Доп. соглашение",
-          "confidence": 82,
-          "error_message": "В протоколе есть ссылка на отсутствующее приложение с корректировками."
-        },
-        "metadata_details": {
-          "sourceType": "Доп. соглашение",
-          "authorName": "Мустафаева Эльвина Сейрановна",
-          "authorRole": "contractor",
-          "uploadDate": "26.02.2026 10:09",
-          "originalComment": "Протокол разногласий по объемам работ.",
-          "comments": [
-            {
-              "author": "Мустафаева Эльвина Сейрановна",
-              "date": "26.02.2026 10:09",
-              "text": "Протокол разногласий по объемам работ."
-            }
-          ],
-          "crossLinks": [
-            {
-              "text": "Задание на АСОР Бриз Корпус 19",
-              "status": "red",
-              "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
-            },
-            {
-              "text": "Пакет сметных расчетов РСС",
-              "status": "green",
-              "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
-            }
-          ],
-          "logs": [
-            {
-              "time": "12.05 12:16:02",
-              "stage": "Распаковка",
-              "status": "green",
-              "text": "Файл принят в структуру вложений."
-            },
-            {
-              "time": "12.05 12:16:06",
-              "stage": "Чтение",
-              "status": "red",
-              "text": "Обнаружены ошибки обработки, требуется ручное уточнение."
-            }
-          ],
-          "compliance": [
-            {
-              "text": "Соответствие пакету комплектности проекта",
-              "status": "red"
-            }
-          ],
-          "pipelineTime": "2.6",
-          "textChunks": "24",
-          "llmModel": "Gemini 2.5 Flash",
-          "embeddingLogs": [
-            "[INFO] TreeMock: node inserted into demo state.",
-            "[INFO] Parser: 24 chunks prepared.",
-            "[ERROR] Pipeline status: red."
-          ]
-        },
-        "children": null,
-        "filter_metadata": {
-          "schema_version": 1,
-          "status": {
-            "overall": "red",
-            "colors": [
-              "green",
-              "red"
-            ],
-            "has_error": true,
-            "has_warning": false,
-            "is_processing": false,
-            "is_success": false,
-            "is_pending": false
-          },
-          "pipeline": {
-            "stages": [
-              {
-                "key": "unpack",
-                "code": "Р",
-                "label": "Распаковка",
-                "status": "green",
-                "is_error": false,
-                "is_warning": false,
-                "is_processing": false,
-                "is_pending": false,
-                "is_success": true
-              },
-              {
-                "key": "read",
-                "code": "Ч",
-                "label": "Чтение",
-                "status": "green",
-                "is_error": false,
-                "is_warning": false,
-                "is_processing": false,
-                "is_pending": false,
-                "is_success": true
-              },
-              {
-                "key": "check",
-                "code": "К",
-                "label": "Комплектность",
-                "status": "red",
-                "is_error": true,
-                "is_warning": false,
-                "is_processing": false,
-                "is_pending": false,
-                "is_success": false
-              }
-            ],
-            "error_stages": [
-              "check"
-            ],
-            "warning_stages": [],
-            "processing_stages": [],
-            "pending_stages": [],
-            "problem_stages": [
-              "check"
-            ]
-          },
-          "semantic_type": {
-            "key": "additional_agreement",
-            "label": "Доп. соглашение",
-            "detected_label": "Доп. соглашение",
-            "source": "ai_metadata.detected_type"
-          },
-          "uploaded_by": {
-            "full_name": "Мустафаева Эльвина Сейрановна",
-            "short_name": "Мустафаева Э.С.",
-            "filter_key": "мустафаева эльвина сейрановна",
-            "source": "metadata_details.authorName"
-          },
-          "technical_format": {
-            "extension": "docx",
-            "category": "final_document",
-            "label": "Документ Word",
-            "is_container": false,
-            "is_archive": false,
-            "is_mail": false,
-            "is_folder": false,
-            "is_final_document": true,
-            "is_readable_document": true
-          },
-          "tree_context": {
-            "depth": 1,
-            "order_index": 1,
-            "parent_id": "node_4",
-            "ancestor_ids": [
-              "node_4"
-            ],
-            "ancestor_names": [
-              "Ведомость_объемов_работ_К19.xlsx"
-            ],
-            "path_ids": [
-              "node_4",
-              "node_4_2"
-            ],
-            "path_names": [
-              "Ведомость_объемов_работ_К19.xlsx",
-              "Протокол_разногласий_по_объемам.docx"
-            ],
-            "path_label": "Ведомость_объемов_работ_К19.xlsx / Протокол_разногласий_по_объемам.docx",
-            "has_children": false
-          },
-          "filter_flags": {
-            "include_for_status_filter": true,
-            "include_for_pipeline_filter": true,
-            "include_for_semantic_filter": true,
-            "include_for_uploader_filter": true,
-            "include_for_format_filter": true,
-            "expand_ancestors_on_match": [
-              "node_4"
-            ]
-          }
-        }
-      }
-    ],
+    "children": null,
     "filter_metadata": {
       "schema_version": 1,
       "status": {
@@ -3910,11 +3526,11 @@
         "extension": "xlsx",
         "category": "final_document",
         "label": "Таблица Excel",
-        "is_container": true,
+        "is_container": false,
         "is_archive": false,
         "is_mail": false,
         "is_folder": false,
-        "is_final_document": false,
+        "is_final_document": true,
         "is_readable_document": true
       },
       "tree_context": {
@@ -3930,7 +3546,363 @@
           "Ведомость_объемов_работ_К19.xlsx"
         ],
         "path_label": "Ведомость_объемов_работ_К19.xlsx",
-        "has_children": true
+        "has_children": false
+      },
+      "filter_flags": {
+        "include_for_status_filter": true,
+        "include_for_pipeline_filter": true,
+        "include_for_semantic_filter": true,
+        "include_for_uploader_filter": true,
+        "include_for_format_filter": true,
+        "expand_ancestors_on_match": []
+      }
+    }
+  },
+  {
+    "id": "node_4_1",
+    "name": "Лист_проверки_объемов.pdf",
+    "type": "pdf",
+    "size": 860000,
+    "pipeline_status": {
+      "unpack": "green",
+      "read": "green",
+      "check": "yellow"
+    },
+    "ai_metadata": {
+      "detected_type": "Лист проверки объемов",
+      "confidence": 90,
+      "error_message": "Требуется подтверждение ответственного сметчика."
+    },
+    "metadata_details": {
+      "sourceType": "Проверочный лист",
+      "authorName": "Мустафаева Эльвина Сейрановна",
+      "authorRole": "contractor",
+      "uploadDate": "26.02.2026 10:07",
+      "originalComment": "Пояснение к спорным позициям ВОР.",
+      "comments": [
+        {
+          "author": "Мустафаева Эльвина Сейрановна",
+          "date": "26.02.2026 10:07",
+          "text": "Пояснение к спорным позициям ВОР."
+        }
+      ],
+      "crossLinks": [
+        {
+          "text": "Задание на АСОР Бриз Корпус 19",
+          "status": "green",
+          "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+        },
+        {
+          "text": "Пакет сметных расчетов РСС",
+          "status": "green",
+          "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+        }
+      ],
+      "logs": [
+        {
+          "time": "12.05 12:16:02",
+          "stage": "Распаковка",
+          "status": "green",
+          "text": "Файл принят в структуру вложений."
+        },
+        {
+          "time": "12.05 12:16:06",
+          "stage": "Чтение",
+          "status": "yellow",
+          "text": "Документ обработан с предупреждениями, требуется выборочная проверка."
+        }
+      ],
+      "compliance": [
+        {
+          "text": "Соответствие пакету комплектности проекта",
+          "status": "green"
+        }
+      ],
+      "pipelineTime": "2.2",
+      "textChunks": "16",
+      "llmModel": "Gemini 2.5 Flash",
+      "embeddingLogs": [
+        "[INFO] TreeMock: node inserted into demo state.",
+        "[INFO] Parser: 16 chunks prepared.",
+        "[INFO] Pipeline status: yellow."
+      ]
+    },
+    "children": null,
+    "filter_metadata": {
+      "schema_version": 1,
+      "status": {
+        "overall": "yellow",
+        "colors": [
+          "green",
+          "yellow"
+        ],
+        "has_error": false,
+        "has_warning": true,
+        "is_processing": false,
+        "is_success": false,
+        "is_pending": false
+      },
+      "pipeline": {
+        "stages": [
+          {
+            "key": "unpack",
+            "code": "Р",
+            "label": "Распаковка",
+            "status": "green",
+            "is_error": false,
+            "is_warning": false,
+            "is_processing": false,
+            "is_pending": false,
+            "is_success": true
+          },
+          {
+            "key": "read",
+            "code": "Ч",
+            "label": "Чтение",
+            "status": "green",
+            "is_error": false,
+            "is_warning": false,
+            "is_processing": false,
+            "is_pending": false,
+            "is_success": true
+          },
+          {
+            "key": "check",
+            "code": "К",
+            "label": "Комплектность",
+            "status": "yellow",
+            "is_error": false,
+            "is_warning": true,
+            "is_processing": false,
+            "is_pending": false,
+            "is_success": false
+          }
+        ],
+        "error_stages": [],
+        "warning_stages": [
+          "check"
+        ],
+        "processing_stages": [],
+        "pending_stages": [],
+        "problem_stages": [
+          "check"
+        ]
+      },
+      "semantic_type": {
+        "key": "other",
+        "label": "Другое",
+        "detected_label": "Лист проверки объемов",
+        "source": "ai_metadata.detected_type"
+      },
+      "uploaded_by": {
+        "full_name": "Мустафаева Эльвина Сейрановна",
+        "short_name": "Мустафаева Э.С.",
+        "filter_key": "мустафаева эльвина сейрановна",
+        "source": "metadata_details.authorName"
+      },
+      "technical_format": {
+        "extension": "pdf",
+        "category": "final_document",
+        "label": "PDF документ",
+        "is_container": false,
+        "is_archive": false,
+        "is_mail": false,
+        "is_folder": false,
+        "is_final_document": true,
+        "is_readable_document": true
+      },
+      "tree_context": {
+        "depth": 0,
+        "order_index": 4,
+        "parent_id": null,
+        "ancestor_ids": [],
+        "ancestor_names": [],
+        "path_ids": [
+          "node_4_1"
+        ],
+        "path_names": [
+          "Лист_проверки_объемов.pdf"
+        ],
+        "path_label": "Лист_проверки_объемов.pdf",
+        "has_children": false
+      },
+      "filter_flags": {
+        "include_for_status_filter": true,
+        "include_for_pipeline_filter": true,
+        "include_for_semantic_filter": true,
+        "include_for_uploader_filter": true,
+        "include_for_format_filter": true,
+        "expand_ancestors_on_match": []
+      }
+    }
+  },
+  {
+    "id": "node_4_2",
+    "name": "Протокол_разногласий_по_объемам.docx",
+    "type": "docx",
+    "size": 680000,
+    "pipeline_status": {
+      "unpack": "green",
+      "read": "green",
+      "check": "red"
+    },
+    "ai_metadata": {
+      "detected_type": "Доп. соглашение",
+      "confidence": 82,
+      "error_message": "В протоколе есть ссылка на отсутствующее приложение с корректировками."
+    },
+    "metadata_details": {
+      "sourceType": "Доп. соглашение",
+      "authorName": "Мустафаева Эльвина Сейрановна",
+      "authorRole": "contractor",
+      "uploadDate": "26.02.2026 10:09",
+      "originalComment": "Протокол разногласий по объемам работ.",
+      "comments": [
+        {
+          "author": "Мустафаева Эльвина Сейрановна",
+          "date": "26.02.2026 10:09",
+          "text": "Протокол разногласий по объемам работ."
+        }
+      ],
+      "crossLinks": [
+        {
+          "text": "Задание на АСОР Бриз Корпус 19",
+          "status": "red",
+          "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+        },
+        {
+          "text": "Пакет сметных расчетов РСС",
+          "status": "green",
+          "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+        }
+      ],
+      "logs": [
+        {
+          "time": "12.05 12:16:02",
+          "stage": "Распаковка",
+          "status": "green",
+          "text": "Файл принят в структуру вложений."
+        },
+        {
+          "time": "12.05 12:16:06",
+          "stage": "Чтение",
+          "status": "red",
+          "text": "Обнаружены ошибки обработки, требуется ручное уточнение."
+        }
+      ],
+      "compliance": [
+        {
+          "text": "Соответствие пакету комплектности проекта",
+          "status": "red"
+        }
+      ],
+      "pipelineTime": "2.6",
+      "textChunks": "24",
+      "llmModel": "Gemini 2.5 Flash",
+      "embeddingLogs": [
+        "[INFO] TreeMock: node inserted into demo state.",
+        "[INFO] Parser: 24 chunks prepared.",
+        "[ERROR] Pipeline status: red."
+      ]
+    },
+    "children": null,
+    "filter_metadata": {
+      "schema_version": 1,
+      "status": {
+        "overall": "red",
+        "colors": [
+          "green",
+          "red"
+        ],
+        "has_error": true,
+        "has_warning": false,
+        "is_processing": false,
+        "is_success": false,
+        "is_pending": false
+      },
+      "pipeline": {
+        "stages": [
+          {
+            "key": "unpack",
+            "code": "Р",
+            "label": "Распаковка",
+            "status": "green",
+            "is_error": false,
+            "is_warning": false,
+            "is_processing": false,
+            "is_pending": false,
+            "is_success": true
+          },
+          {
+            "key": "read",
+            "code": "Ч",
+            "label": "Чтение",
+            "status": "green",
+            "is_error": false,
+            "is_warning": false,
+            "is_processing": false,
+            "is_pending": false,
+            "is_success": true
+          },
+          {
+            "key": "check",
+            "code": "К",
+            "label": "Комплектность",
+            "status": "red",
+            "is_error": true,
+            "is_warning": false,
+            "is_processing": false,
+            "is_pending": false,
+            "is_success": false
+          }
+        ],
+        "error_stages": [
+          "check"
+        ],
+        "warning_stages": [],
+        "processing_stages": [],
+        "pending_stages": [],
+        "problem_stages": [
+          "check"
+        ]
+      },
+      "semantic_type": {
+        "key": "additional_agreement",
+        "label": "Доп. соглашение",
+        "detected_label": "Доп. соглашение",
+        "source": "ai_metadata.detected_type"
+      },
+      "uploaded_by": {
+        "full_name": "Мустафаева Эльвина Сейрановна",
+        "short_name": "Мустафаева Э.С.",
+        "filter_key": "мустафаева эльвина сейрановна",
+        "source": "metadata_details.authorName"
+      },
+      "technical_format": {
+        "extension": "docx",
+        "category": "final_document",
+        "label": "Документ Word",
+        "is_container": false,
+        "is_archive": false,
+        "is_mail": false,
+        "is_folder": false,
+        "is_final_document": true,
+        "is_readable_document": true
+      },
+      "tree_context": {
+        "depth": 0,
+        "order_index": 5,
+        "parent_id": null,
+        "ancestor_ids": [],
+        "ancestor_names": [],
+        "path_ids": [
+          "node_4_2"
+        ],
+        "path_names": [
+          "Протокол_разногласий_по_объемам.docx"
+        ],
+        "path_label": "Протокол_разногласий_по_объемам.docx",
+        "has_children": false
       },
       "filter_flags": {
         "include_for_status_filter": true,
@@ -4465,7 +4437,7 @@
       },
       "tree_context": {
         "depth": 0,
-        "order_index": 4,
+        "order_index": 6,
         "parent_id": null,
         "ancestor_ids": [],
         "ancestor_names": [],
@@ -4638,7 +4610,7 @@
       },
       "tree_context": {
         "depth": 0,
-        "order_index": 5,
+        "order_index": 7,
         "parent_id": null,
         "ancestor_ids": [],
         "ancestor_names": [],
@@ -4811,7 +4783,7 @@
       },
       "tree_context": {
         "depth": 0,
-        "order_index": 6,
+        "order_index": 8,
         "parent_id": null,
         "ancestor_ids": [],
         "ancestor_names": [],
@@ -4823,6 +4795,2049 @@
         ],
         "path_label": "Фотофиксация_обследования_К19.jpg",
         "has_children": false
+      },
+      "filter_flags": {
+        "include_for_status_filter": true,
+        "include_for_pipeline_filter": true,
+        "include_for_semantic_filter": true,
+        "include_for_uploader_filter": true,
+        "include_for_format_filter": true,
+        "expand_ancestors_on_match": []
+      }
+    }
+  },
+  {
+    "id": "node_8",
+    "name": "Договорные_материалы_и_переписка_К19.rar",
+    "type": "rar",
+    "size": 4380000,
+    "pipeline_status": {
+      "unpack": "green",
+      "read": "yellow",
+      "check": "yellow"
+    },
+    "ai_metadata": {
+      "detected_type": "Архив договорных материалов",
+      "confidence": 91,
+      "error_message": "В архиве есть устаревшая редакция договора и письмо с уточнением КП."
+    },
+    "metadata_details": {
+      "sourceType": "Договор",
+      "authorName": "Шутько Павел Игоревич",
+      "authorRole": "contractor",
+      "uploadDate": "26.02.2026 11:05",
+      "originalComment": "Архив договорных материалов подрядчика с письмом-уточнением.",
+      "comments": [
+        {
+          "author": "Шутько Павел Игоревич",
+          "date": "26.02.2026 11:05",
+          "text": "Архив договорных материалов подрядчика с письмом-уточнением."
+        }
+      ],
+      "crossLinks": [
+        {
+          "text": "Задание на АСОР Бриз Корпус 19",
+          "status": "green",
+          "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+        },
+        {
+          "text": "Пакет сметных расчетов РСС",
+          "status": "green",
+          "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+        }
+      ],
+      "logs": [
+        {
+          "time": "12.05 12:16:02",
+          "stage": "Распаковка",
+          "status": "green",
+          "text": "Файл принят в структуру вложений."
+        },
+        {
+          "time": "12.05 12:16:06",
+          "stage": "Чтение",
+          "status": "yellow",
+          "text": "Документ обработан с предупреждениями, требуется выборочная проверка."
+        }
+      ],
+      "compliance": [
+        {
+          "text": "Соответствие пакету комплектности проекта",
+          "status": "green"
+        }
+      ],
+      "pipelineTime": "4.1",
+      "textChunks": "42",
+      "llmModel": "Gemini 2.5 Flash",
+      "embeddingLogs": [
+        "[INFO] TreeMock: node inserted into demo state.",
+        "[INFO] Parser: 42 chunks prepared.",
+        "[INFO] Pipeline status: yellow."
+      ]
+    },
+    "children": [
+      {
+        "id": "node_8_1",
+        "name": "Договор_поставки_редакция_01.doc",
+        "type": "doc",
+        "size": 920000,
+        "pipeline_status": {
+          "unpack": "green",
+          "read": "yellow",
+          "check": "yellow"
+        },
+        "ai_metadata": {
+          "detected_type": "Договор",
+          "confidence": 86,
+          "error_message": "Документ похож на устаревшую редакцию договора поставки."
+        },
+        "metadata_details": {
+          "sourceType": "Договор",
+          "authorName": "Шутько Павел Игоревич",
+          "authorRole": "contractor",
+          "uploadDate": "26.02.2026 11:06",
+          "originalComment": "DOC-версия договора поставки для сверки с актуальной редакцией.",
+          "comments": [
+            {
+              "author": "Шутько Павел Игоревич",
+              "date": "26.02.2026 11:06",
+              "text": "DOC-версия договора поставки для сверки с актуальной редакцией."
+            }
+          ],
+          "crossLinks": [
+            {
+              "text": "Задание на АСОР Бриз Корпус 19",
+              "status": "green",
+              "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+            },
+            {
+              "text": "Пакет сметных расчетов РСС",
+              "status": "green",
+              "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+            }
+          ],
+          "logs": [
+            {
+              "time": "12.05 12:16:02",
+              "stage": "Распаковка",
+              "status": "green",
+              "text": "Файл принят в структуру вложений."
+            },
+            {
+              "time": "12.05 12:16:06",
+              "stage": "Чтение",
+              "status": "yellow",
+              "text": "Документ обработан с предупреждениями, требуется выборочная проверка."
+            }
+          ],
+          "compliance": [
+            {
+              "text": "Соответствие пакету комплектности проекта",
+              "status": "green"
+            }
+          ],
+          "pipelineTime": "2.4",
+          "textChunks": "38",
+          "llmModel": "Gemini 2.5 Flash",
+          "embeddingLogs": [
+            "[INFO] TreeMock: node inserted into demo state.",
+            "[INFO] Parser: 38 chunks prepared.",
+            "[INFO] Pipeline status: yellow."
+          ]
+        },
+        "children": null,
+        "filter_metadata": {
+          "schema_version": 1,
+          "status": {
+            "overall": "yellow",
+            "colors": [
+              "green",
+              "yellow"
+            ],
+            "has_error": false,
+            "has_warning": true,
+            "is_processing": false,
+            "is_success": false,
+            "is_pending": false
+          },
+          "pipeline": {
+            "stages": [
+              {
+                "key": "unpack",
+                "code": "Р",
+                "label": "Распаковка",
+                "status": "green",
+                "is_error": false,
+                "is_warning": false,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": true
+              },
+              {
+                "key": "read",
+                "code": "Ч",
+                "label": "Чтение",
+                "status": "yellow",
+                "is_error": false,
+                "is_warning": true,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": false
+              },
+              {
+                "key": "check",
+                "code": "К",
+                "label": "Комплектность",
+                "status": "yellow",
+                "is_error": false,
+                "is_warning": true,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": false
+              }
+            ],
+            "error_stages": [],
+            "warning_stages": [
+              "read",
+              "check"
+            ],
+            "processing_stages": [],
+            "pending_stages": [],
+            "problem_stages": [
+              "read",
+              "check"
+            ]
+          },
+          "semantic_type": {
+            "key": "contract",
+            "label": "Договор",
+            "detected_label": "Договор",
+            "source": "ai_metadata.detected_type"
+          },
+          "uploaded_by": {
+            "full_name": "Шутько Павел Игоревич",
+            "short_name": "Шутько П.И.",
+            "filter_key": "шутько павел игоревич",
+            "source": "metadata_details.authorName"
+          },
+          "technical_format": {
+            "extension": "doc",
+            "category": "final_document",
+            "label": "Документ Word",
+            "is_container": false,
+            "is_archive": false,
+            "is_mail": false,
+            "is_folder": false,
+            "is_final_document": true,
+            "is_readable_document": true
+          },
+          "tree_context": {
+            "depth": 1,
+            "order_index": 0,
+            "parent_id": "node_8",
+            "ancestor_ids": [
+              "node_8"
+            ],
+            "ancestor_names": [
+              "Договорные_материалы_и_переписка_К19.rar"
+            ],
+            "path_ids": [
+              "node_8",
+              "node_8_1"
+            ],
+            "path_names": [
+              "Договорные_материалы_и_переписка_К19.rar",
+              "Договор_поставки_редакция_01.doc"
+            ],
+            "path_label": "Договорные_материалы_и_переписка_К19.rar / Договор_поставки_редакция_01.doc",
+            "has_children": false
+          },
+          "filter_flags": {
+            "include_for_status_filter": true,
+            "include_for_pipeline_filter": true,
+            "include_for_semantic_filter": true,
+            "include_for_uploader_filter": true,
+            "include_for_format_filter": true,
+            "expand_ancestors_on_match": [
+              "node_8"
+            ]
+          }
+        }
+      },
+      {
+        "id": "node_8_2",
+        "name": "Письмо_поставщика_с_уточнением_КП.msg",
+        "type": "msg",
+        "size": 1180000,
+        "pipeline_status": {
+          "unpack": "green",
+          "read": "green",
+          "check": "yellow"
+        },
+        "ai_metadata": {
+          "detected_type": "Почтовое сообщение с вложениями",
+          "confidence": 94,
+          "error_message": "Во вложении найдено КП, требующее сверки с договором."
+        },
+        "metadata_details": {
+          "sourceType": "Согласование РП",
+          "authorName": "Волкова Анна Петровна",
+          "authorRole": "estimator",
+          "uploadDate": "26.02.2026 11:08",
+          "originalComment": "Письмо поставщика с уточнением коммерческого предложения.",
+          "comments": [
+            {
+              "author": "Волкова Анна Петровна",
+              "date": "26.02.2026 11:08",
+              "text": "Письмо поставщика с уточнением коммерческого предложения."
+            }
+          ],
+          "crossLinks": [
+            {
+              "text": "Задание на АСОР Бриз Корпус 19",
+              "status": "green",
+              "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+            },
+            {
+              "text": "Пакет сметных расчетов РСС",
+              "status": "green",
+              "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+            }
+          ],
+          "logs": [
+            {
+              "time": "12.05 12:16:02",
+              "stage": "Распаковка",
+              "status": "green",
+              "text": "Файл принят в структуру вложений."
+            },
+            {
+              "time": "12.05 12:16:06",
+              "stage": "Чтение",
+              "status": "yellow",
+              "text": "Документ обработан с предупреждениями, требуется выборочная проверка."
+            }
+          ],
+          "compliance": [
+            {
+              "text": "Соответствие пакету комплектности проекта",
+              "status": "green"
+            }
+          ],
+          "pipelineTime": "2.9",
+          "textChunks": "21",
+          "llmModel": "Gemini 2.5 Flash",
+          "embeddingLogs": [
+            "[INFO] TreeMock: node inserted into demo state.",
+            "[INFO] Parser: 21 chunks prepared.",
+            "[INFO] Pipeline status: yellow."
+          ]
+        },
+        "children": [
+          {
+            "id": "node_8_2_1",
+            "name": "КП_поставщика_№142.xls",
+            "type": "xls",
+            "size": 1340000,
+            "pipeline_status": {
+              "unpack": "green",
+              "read": "yellow",
+              "check": "yellow"
+            },
+            "ai_metadata": {
+              "detected_type": "Коммерческое предложение (КП)",
+              "confidence": 88,
+              "error_message": "Стоимость оборудования требует сверки с лимитами АСОР."
+            },
+            "metadata_details": {
+              "sourceType": "Коммерческое предложение (КП)",
+              "authorName": "Шутько Павел Игоревич",
+              "authorRole": "contractor",
+              "uploadDate": "26.02.2026 11:09",
+              "originalComment": "XLS-таблица коммерческого предложения поставщика.",
+              "comments": [
+                {
+                  "author": "Шутько Павел Игоревич",
+                  "date": "26.02.2026 11:09",
+                  "text": "XLS-таблица коммерческого предложения поставщика."
+                }
+              ],
+              "crossLinks": [
+                {
+                  "text": "Задание на АСОР Бриз Корпус 19",
+                  "status": "green",
+                  "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+                },
+                {
+                  "text": "Пакет сметных расчетов РСС",
+                  "status": "green",
+                  "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+                }
+              ],
+              "logs": [
+                {
+                  "time": "12.05 12:16:02",
+                  "stage": "Распаковка",
+                  "status": "green",
+                  "text": "Файл принят в структуру вложений."
+                },
+                {
+                  "time": "12.05 12:16:06",
+                  "stage": "Чтение",
+                  "status": "yellow",
+                  "text": "Документ обработан с предупреждениями, требуется выборочная проверка."
+                }
+              ],
+              "compliance": [
+                {
+                  "text": "Соответствие пакету комплектности проекта",
+                  "status": "green"
+                }
+              ],
+              "pipelineTime": "3.6",
+              "textChunks": "73",
+              "llmModel": "Gemini 1.5 Pro (Heavy)",
+              "embeddingLogs": [
+                "[INFO] TreeMock: node inserted into demo state.",
+                "[INFO] Parser: 73 chunks prepared.",
+                "[INFO] Pipeline status: yellow."
+              ]
+            },
+            "children": null,
+            "filter_metadata": {
+              "schema_version": 1,
+              "status": {
+                "overall": "yellow",
+                "colors": [
+                  "green",
+                  "yellow"
+                ],
+                "has_error": false,
+                "has_warning": true,
+                "is_processing": false,
+                "is_success": false,
+                "is_pending": false
+              },
+              "pipeline": {
+                "stages": [
+                  {
+                    "key": "unpack",
+                    "code": "Р",
+                    "label": "Распаковка",
+                    "status": "green",
+                    "is_error": false,
+                    "is_warning": false,
+                    "is_processing": false,
+                    "is_pending": false,
+                    "is_success": true
+                  },
+                  {
+                    "key": "read",
+                    "code": "Ч",
+                    "label": "Чтение",
+                    "status": "yellow",
+                    "is_error": false,
+                    "is_warning": true,
+                    "is_processing": false,
+                    "is_pending": false,
+                    "is_success": false
+                  },
+                  {
+                    "key": "check",
+                    "code": "К",
+                    "label": "Комплектность",
+                    "status": "yellow",
+                    "is_error": false,
+                    "is_warning": true,
+                    "is_processing": false,
+                    "is_pending": false,
+                    "is_success": false
+                  }
+                ],
+                "error_stages": [],
+                "warning_stages": [
+                  "read",
+                  "check"
+                ],
+                "processing_stages": [],
+                "pending_stages": [],
+                "problem_stages": [
+                  "read",
+                  "check"
+                ]
+              },
+              "semantic_type": {
+                "key": "commercial_offer",
+                "label": "Коммерческое предложение (КП)",
+                "detected_label": "Коммерческое предложение (КП)",
+                "source": "ai_metadata.detected_type"
+              },
+              "uploaded_by": {
+                "full_name": "Шутько Павел Игоревич",
+                "short_name": "Шутько П.И.",
+                "filter_key": "шутько павел игоревич",
+                "source": "metadata_details.authorName"
+              },
+              "technical_format": {
+                "extension": "xls",
+                "category": "final_document",
+                "label": "Таблица Excel",
+                "is_container": false,
+                "is_archive": false,
+                "is_mail": false,
+                "is_folder": false,
+                "is_final_document": true,
+                "is_readable_document": true
+              },
+              "tree_context": {
+                "depth": 2,
+                "order_index": 0,
+                "parent_id": "node_8_2",
+                "ancestor_ids": [
+                  "node_8",
+                  "node_8_2"
+                ],
+                "ancestor_names": [
+                  "Договорные_материалы_и_переписка_К19.rar",
+                  "Письмо_поставщика_с_уточнением_КП.msg"
+                ],
+                "path_ids": [
+                  "node_8",
+                  "node_8_2",
+                  "node_8_2_1"
+                ],
+                "path_names": [
+                  "Договорные_материалы_и_переписка_К19.rar",
+                  "Письмо_поставщика_с_уточнением_КП.msg",
+                  "КП_поставщика_№142.xls"
+                ],
+                "path_label": "Договорные_материалы_и_переписка_К19.rar / Письмо_поставщика_с_уточнением_КП.msg / КП_поставщика_№142.xls",
+                "has_children": false
+              },
+              "filter_flags": {
+                "include_for_status_filter": true,
+                "include_for_pipeline_filter": true,
+                "include_for_semantic_filter": true,
+                "include_for_uploader_filter": true,
+                "include_for_format_filter": true,
+                "expand_ancestors_on_match": [
+                  "node_8",
+                  "node_8_2"
+                ]
+              }
+            }
+          },
+          {
+            "id": "node_8_2_2",
+            "name": "Фото_маркировки_оборудования.jpeg",
+            "type": "jpeg",
+            "size": 2280000,
+            "pipeline_status": {
+              "unpack": "green",
+              "read": "loading",
+              "check": "gray"
+            },
+            "ai_metadata": {
+              "detected_type": "Фотофиксация / скан обследования",
+              "confidence": 70,
+              "error_message": "Изображение находится в OCR-обработке."
+            },
+            "metadata_details": {
+              "sourceType": "Другое",
+              "authorName": "Шутько Павел Игоревич",
+              "authorRole": "contractor",
+              "uploadDate": "26.02.2026 11:10",
+              "originalComment": "JPEG-фото маркировки оборудования для подтверждения позиции КП.",
+              "comments": [],
+              "crossLinks": [
+                {
+                  "text": "Задание на АСОР Бриз Корпус 19",
+                  "status": "green",
+                  "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+                },
+                {
+                  "text": "Пакет сметных расчетов РСС",
+                  "status": "green",
+                  "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+                }
+              ],
+              "logs": [
+                {
+                  "time": "12.05 12:16:02",
+                  "stage": "Распаковка",
+                  "status": "green",
+                  "text": "Файл принят в структуру вложений."
+                },
+                {
+                  "time": "12.05 12:16:06",
+                  "stage": "Чтение",
+                  "status": "loading",
+                  "text": "Документ находится в процессе обработки, следующий этап ожидает результата."
+                }
+              ],
+              "compliance": [
+                {
+                  "text": "Соответствие пакету комплектности проекта",
+                  "status": "green"
+                }
+              ],
+              "pipelineTime": "3.0",
+              "textChunks": "3",
+              "llmModel": "Gemini 2.5 Flash",
+              "embeddingLogs": [
+                "[INFO] TreeMock: node inserted into demo state.",
+                "[INFO] Parser: 3 chunks prepared.",
+                "[INFO] Pipeline status: loading."
+              ]
+            },
+            "children": null,
+            "filter_metadata": {
+              "schema_version": 1,
+              "status": {
+                "overall": "loading",
+                "colors": [
+                  "green",
+                  "loading",
+                  "gray"
+                ],
+                "has_error": false,
+                "has_warning": false,
+                "is_processing": true,
+                "is_success": false,
+                "is_pending": true
+              },
+              "pipeline": {
+                "stages": [
+                  {
+                    "key": "unpack",
+                    "code": "Р",
+                    "label": "Распаковка",
+                    "status": "green",
+                    "is_error": false,
+                    "is_warning": false,
+                    "is_processing": false,
+                    "is_pending": false,
+                    "is_success": true
+                  },
+                  {
+                    "key": "read",
+                    "code": "Ч",
+                    "label": "Чтение",
+                    "status": "loading",
+                    "is_error": false,
+                    "is_warning": false,
+                    "is_processing": true,
+                    "is_pending": false,
+                    "is_success": false
+                  },
+                  {
+                    "key": "check",
+                    "code": "К",
+                    "label": "Комплектность",
+                    "status": "gray",
+                    "is_error": false,
+                    "is_warning": false,
+                    "is_processing": false,
+                    "is_pending": true,
+                    "is_success": false
+                  }
+                ],
+                "error_stages": [],
+                "warning_stages": [],
+                "processing_stages": [
+                  "read"
+                ],
+                "pending_stages": [
+                  "check"
+                ],
+                "problem_stages": []
+              },
+              "semantic_type": {
+                "key": "other",
+                "label": "Другое",
+                "detected_label": "Фотофиксация / скан обследования",
+                "source": "ai_metadata.detected_type"
+              },
+              "uploaded_by": {
+                "full_name": "Шутько Павел Игоревич",
+                "short_name": "Шутько П.И.",
+                "filter_key": "шутько павел игоревич",
+                "source": "metadata_details.authorName"
+              },
+              "technical_format": {
+                "extension": "jpeg",
+                "category": "final_document",
+                "label": "Изображение / скан",
+                "is_container": false,
+                "is_archive": false,
+                "is_mail": false,
+                "is_folder": false,
+                "is_final_document": true,
+                "is_readable_document": true
+              },
+              "tree_context": {
+                "depth": 2,
+                "order_index": 1,
+                "parent_id": "node_8_2",
+                "ancestor_ids": [
+                  "node_8",
+                  "node_8_2"
+                ],
+                "ancestor_names": [
+                  "Договорные_материалы_и_переписка_К19.rar",
+                  "Письмо_поставщика_с_уточнением_КП.msg"
+                ],
+                "path_ids": [
+                  "node_8",
+                  "node_8_2",
+                  "node_8_2_2"
+                ],
+                "path_names": [
+                  "Договорные_материалы_и_переписка_К19.rar",
+                  "Письмо_поставщика_с_уточнением_КП.msg",
+                  "Фото_маркировки_оборудования.jpeg"
+                ],
+                "path_label": "Договорные_материалы_и_переписка_К19.rar / Письмо_поставщика_с_уточнением_КП.msg / Фото_маркировки_оборудования.jpeg",
+                "has_children": false
+              },
+              "filter_flags": {
+                "include_for_status_filter": true,
+                "include_for_pipeline_filter": true,
+                "include_for_semantic_filter": true,
+                "include_for_uploader_filter": true,
+                "include_for_format_filter": true,
+                "expand_ancestors_on_match": [
+                  "node_8",
+                  "node_8_2"
+                ]
+              }
+            }
+          }
+        ],
+        "filter_metadata": {
+          "schema_version": 1,
+          "status": {
+            "overall": "yellow",
+            "colors": [
+              "green",
+              "yellow"
+            ],
+            "has_error": false,
+            "has_warning": true,
+            "is_processing": false,
+            "is_success": false,
+            "is_pending": false
+          },
+          "pipeline": {
+            "stages": [
+              {
+                "key": "unpack",
+                "code": "Р",
+                "label": "Распаковка",
+                "status": "green",
+                "is_error": false,
+                "is_warning": false,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": true
+              },
+              {
+                "key": "read",
+                "code": "Ч",
+                "label": "Чтение",
+                "status": "green",
+                "is_error": false,
+                "is_warning": false,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": true
+              },
+              {
+                "key": "check",
+                "code": "К",
+                "label": "Комплектность",
+                "status": "yellow",
+                "is_error": false,
+                "is_warning": true,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": false
+              }
+            ],
+            "error_stages": [],
+            "warning_stages": [
+              "check"
+            ],
+            "processing_stages": [],
+            "pending_stages": [],
+            "problem_stages": [
+              "check"
+            ]
+          },
+          "semantic_type": {
+            "key": "other",
+            "label": "Другое",
+            "detected_label": "Почтовое сообщение с вложениями",
+            "source": "ai_metadata.detected_type"
+          },
+          "uploaded_by": {
+            "full_name": "Волкова Анна Петровна",
+            "short_name": "Волкова А.П.",
+            "filter_key": "волкова анна петровна",
+            "source": "metadata_details.authorName"
+          },
+          "technical_format": {
+            "extension": "msg",
+            "category": "mail",
+            "label": "Почтовое сообщение",
+            "is_container": true,
+            "is_archive": false,
+            "is_mail": true,
+            "is_folder": false,
+            "is_final_document": false,
+            "is_readable_document": false
+          },
+          "tree_context": {
+            "depth": 1,
+            "order_index": 1,
+            "parent_id": "node_8",
+            "ancestor_ids": [
+              "node_8"
+            ],
+            "ancestor_names": [
+              "Договорные_материалы_и_переписка_К19.rar"
+            ],
+            "path_ids": [
+              "node_8",
+              "node_8_2"
+            ],
+            "path_names": [
+              "Договорные_материалы_и_переписка_К19.rar",
+              "Письмо_поставщика_с_уточнением_КП.msg"
+            ],
+            "path_label": "Договорные_материалы_и_переписка_К19.rar / Письмо_поставщика_с_уточнением_КП.msg",
+            "has_children": true
+          },
+          "filter_flags": {
+            "include_for_status_filter": true,
+            "include_for_pipeline_filter": true,
+            "include_for_semantic_filter": true,
+            "include_for_uploader_filter": true,
+            "include_for_format_filter": true,
+            "expand_ancestors_on_match": [
+              "node_8"
+            ]
+          }
+        }
+      }
+    ],
+    "filter_metadata": {
+      "schema_version": 1,
+      "status": {
+        "overall": "yellow",
+        "colors": [
+          "green",
+          "yellow"
+        ],
+        "has_error": false,
+        "has_warning": true,
+        "is_processing": false,
+        "is_success": false,
+        "is_pending": false
+      },
+      "pipeline": {
+        "stages": [
+          {
+            "key": "unpack",
+            "code": "Р",
+            "label": "Распаковка",
+            "status": "green",
+            "is_error": false,
+            "is_warning": false,
+            "is_processing": false,
+            "is_pending": false,
+            "is_success": true
+          },
+          {
+            "key": "read",
+            "code": "Ч",
+            "label": "Чтение",
+            "status": "yellow",
+            "is_error": false,
+            "is_warning": true,
+            "is_processing": false,
+            "is_pending": false,
+            "is_success": false
+          },
+          {
+            "key": "check",
+            "code": "К",
+            "label": "Комплектность",
+            "status": "yellow",
+            "is_error": false,
+            "is_warning": true,
+            "is_processing": false,
+            "is_pending": false,
+            "is_success": false
+          }
+        ],
+        "error_stages": [],
+        "warning_stages": [
+          "read",
+          "check"
+        ],
+        "processing_stages": [],
+        "pending_stages": [],
+        "problem_stages": [
+          "read",
+          "check"
+        ]
+      },
+      "semantic_type": {
+        "key": "contract",
+        "label": "Договор",
+        "detected_label": "Архив договорных материалов",
+        "source": "ai_metadata.detected_type"
+      },
+      "uploaded_by": {
+        "full_name": "Шутько Павел Игоревич",
+        "short_name": "Шутько П.И.",
+        "filter_key": "шутько павел игоревич",
+        "source": "metadata_details.authorName"
+      },
+      "technical_format": {
+        "extension": "rar",
+        "category": "archive",
+        "label": "Архив .rar",
+        "is_container": true,
+        "is_archive": true,
+        "is_mail": false,
+        "is_folder": false,
+        "is_final_document": false,
+        "is_readable_document": false
+      },
+      "tree_context": {
+        "depth": 0,
+        "order_index": 9,
+        "parent_id": null,
+        "ancestor_ids": [],
+        "ancestor_names": [],
+        "path_ids": [
+          "node_8"
+        ],
+        "path_names": [
+          "Договорные_материалы_и_переписка_К19.rar"
+        ],
+        "path_label": "Договорные_материалы_и_переписка_К19.rar",
+        "has_children": true
+      },
+      "filter_flags": {
+        "include_for_status_filter": true,
+        "include_for_pipeline_filter": true,
+        "include_for_semantic_filter": true,
+        "include_for_uploader_filter": true,
+        "include_for_format_filter": true,
+        "expand_ancestors_on_match": []
+      }
+    }
+  },
+  {
+    "id": "node_9",
+    "name": "OCR_сканы_и_контрольные_листы_К19.7z",
+    "type": "7z",
+    "size": 5120000,
+    "pipeline_status": {
+      "unpack": "green",
+      "read": "loading",
+      "check": "gray"
+    },
+    "ai_metadata": {
+      "detected_type": "Архив сканов и контрольных листов",
+      "confidence": 90,
+      "error_message": "Часть изображений еще проходит OCR."
+    },
+    "metadata_details": {
+      "sourceType": "Другое",
+      "authorName": "Смирнов Кирилл Андреевич",
+      "authorRole": "estimator",
+      "uploadDate": "26.02.2026 11:18",
+      "originalComment": "Архив с OCR-сканами, текстовым протоколом и контрольными листами.",
+      "comments": [],
+      "crossLinks": [
+        {
+          "text": "Задание на АСОР Бриз Корпус 19",
+          "status": "green",
+          "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+        },
+        {
+          "text": "Пакет сметных расчетов РСС",
+          "status": "green",
+          "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+        }
+      ],
+      "logs": [
+        {
+          "time": "12.05 12:16:02",
+          "stage": "Распаковка",
+          "status": "green",
+          "text": "Файл принят в структуру вложений."
+        },
+        {
+          "time": "12.05 12:16:06",
+          "stage": "Чтение",
+          "status": "loading",
+          "text": "Документ находится в процессе обработки, следующий этап ожидает результата."
+        }
+      ],
+      "compliance": [
+        {
+          "text": "Соответствие пакету комплектности проекта",
+          "status": "green"
+        }
+      ],
+      "pipelineTime": "5.2",
+      "textChunks": "31",
+      "llmModel": "Gemini 2.5 Flash",
+      "embeddingLogs": [
+        "[INFO] TreeMock: node inserted into demo state.",
+        "[INFO] Parser: 31 chunks prepared.",
+        "[INFO] Pipeline status: loading."
+      ]
+    },
+    "children": [
+      {
+        "id": "node_9_1",
+        "name": "Протокол_OCR_распознавания.txt",
+        "type": "txt",
+        "size": 180000,
+        "pipeline_status": {
+          "unpack": "green",
+          "read": "green",
+          "check": "green"
+        },
+        "ai_metadata": {
+          "detected_type": "Текстовый файл",
+          "confidence": 96,
+          "error_message": null
+        },
+        "metadata_details": {
+          "sourceType": "Другое",
+          "authorName": "Смирнов Кирилл Андреевич",
+          "authorRole": "estimator",
+          "uploadDate": "26.02.2026 11:19",
+          "originalComment": "TXT-протокол распознавания сканов для проверки пайплайна.",
+          "comments": [
+            {
+              "author": "Смирнов Кирилл Андреевич",
+              "date": "26.02.2026 11:19",
+              "text": "TXT-протокол распознавания сканов для проверки пайплайна."
+            }
+          ],
+          "crossLinks": [
+            {
+              "text": "Задание на АСОР Бриз Корпус 19",
+              "status": "green",
+              "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+            },
+            {
+              "text": "Пакет сметных расчетов РСС",
+              "status": "green",
+              "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+            }
+          ],
+          "logs": [
+            {
+              "time": "12.05 12:16:02",
+              "stage": "Распаковка",
+              "status": "green",
+              "text": "Файл принят в структуру вложений."
+            },
+            {
+              "time": "12.05 12:16:06",
+              "stage": "Чтение",
+              "status": "green",
+              "text": "Документ успешно обработан и связан с пакетом."
+            }
+          ],
+          "compliance": [
+            {
+              "text": "Соответствие пакету комплектности проекта",
+              "status": "green"
+            }
+          ],
+          "pipelineTime": "0.8",
+          "textChunks": "9",
+          "llmModel": "Gemini 2.5 Flash",
+          "embeddingLogs": [
+            "[INFO] TreeMock: node inserted into demo state.",
+            "[INFO] Parser: 9 chunks prepared.",
+            "[SUCCESS] Pipeline status: green."
+          ]
+        },
+        "children": null,
+        "filter_metadata": {
+          "schema_version": 1,
+          "status": {
+            "overall": "green",
+            "colors": [
+              "green"
+            ],
+            "has_error": false,
+            "has_warning": false,
+            "is_processing": false,
+            "is_success": true,
+            "is_pending": false
+          },
+          "pipeline": {
+            "stages": [
+              {
+                "key": "unpack",
+                "code": "Р",
+                "label": "Распаковка",
+                "status": "green",
+                "is_error": false,
+                "is_warning": false,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": true
+              },
+              {
+                "key": "read",
+                "code": "Ч",
+                "label": "Чтение",
+                "status": "green",
+                "is_error": false,
+                "is_warning": false,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": true
+              },
+              {
+                "key": "check",
+                "code": "К",
+                "label": "Комплектность",
+                "status": "green",
+                "is_error": false,
+                "is_warning": false,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": true
+              }
+            ],
+            "error_stages": [],
+            "warning_stages": [],
+            "processing_stages": [],
+            "pending_stages": [],
+            "problem_stages": []
+          },
+          "semantic_type": {
+            "key": "other",
+            "label": "Другое",
+            "detected_label": "Текстовый файл",
+            "source": "ai_metadata.detected_type"
+          },
+          "uploaded_by": {
+            "full_name": "Смирнов Кирилл Андреевич",
+            "short_name": "Смирнов К.А.",
+            "filter_key": "смирнов кирилл андреевич",
+            "source": "metadata_details.authorName"
+          },
+          "technical_format": {
+            "extension": "txt",
+            "category": "final_document",
+            "label": "Текстовый файл",
+            "is_container": false,
+            "is_archive": false,
+            "is_mail": false,
+            "is_folder": false,
+            "is_final_document": true,
+            "is_readable_document": true
+          },
+          "tree_context": {
+            "depth": 1,
+            "order_index": 0,
+            "parent_id": "node_9",
+            "ancestor_ids": [
+              "node_9"
+            ],
+            "ancestor_names": [
+              "OCR_сканы_и_контрольные_листы_К19.7z"
+            ],
+            "path_ids": [
+              "node_9",
+              "node_9_1"
+            ],
+            "path_names": [
+              "OCR_сканы_и_контрольные_листы_К19.7z",
+              "Протокол_OCR_распознавания.txt"
+            ],
+            "path_label": "OCR_сканы_и_контрольные_листы_К19.7z / Протокол_OCR_распознавания.txt",
+            "has_children": false
+          },
+          "filter_flags": {
+            "include_for_status_filter": true,
+            "include_for_pipeline_filter": true,
+            "include_for_semantic_filter": true,
+            "include_for_uploader_filter": true,
+            "include_for_format_filter": true,
+            "expand_ancestors_on_match": [
+              "node_9"
+            ]
+          }
+        }
+      },
+      {
+        "id": "node_9_2",
+        "name": "Схема_узла_монтажа.png",
+        "type": "png",
+        "size": 1640000,
+        "pipeline_status": {
+          "unpack": "green",
+          "read": "yellow",
+          "check": "gray"
+        },
+        "ai_metadata": {
+          "detected_type": "Фрагмент чертежа / изображение",
+          "confidence": 74,
+          "error_message": "Размерные подписи на PNG распознаны частично."
+        },
+        "metadata_details": {
+          "sourceType": "Рабочая документация",
+          "authorName": "Смирнов Кирилл Андреевич",
+          "authorRole": "estimator",
+          "uploadDate": "26.02.2026 11:20",
+          "originalComment": "PNG-схема монтажного узла для OCR-проверки.",
+          "comments": [
+            {
+              "author": "Смирнов Кирилл Андреевич",
+              "date": "26.02.2026 11:20",
+              "text": "PNG-схема монтажного узла для OCR-проверки."
+            }
+          ],
+          "crossLinks": [
+            {
+              "text": "Задание на АСОР Бриз Корпус 19",
+              "status": "green",
+              "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+            },
+            {
+              "text": "Пакет сметных расчетов РСС",
+              "status": "green",
+              "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+            }
+          ],
+          "logs": [
+            {
+              "time": "12.05 12:16:02",
+              "stage": "Распаковка",
+              "status": "green",
+              "text": "Файл принят в структуру вложений."
+            },
+            {
+              "time": "12.05 12:16:06",
+              "stage": "Чтение",
+              "status": "yellow",
+              "text": "Документ обработан с предупреждениями, требуется выборочная проверка."
+            }
+          ],
+          "compliance": [
+            {
+              "text": "Соответствие пакету комплектности проекта",
+              "status": "green"
+            }
+          ],
+          "pipelineTime": "3.3",
+          "textChunks": "5",
+          "llmModel": "Gemini 2.5 Flash",
+          "embeddingLogs": [
+            "[INFO] TreeMock: node inserted into demo state.",
+            "[INFO] Parser: 5 chunks prepared.",
+            "[INFO] Pipeline status: yellow."
+          ]
+        },
+        "children": null,
+        "filter_metadata": {
+          "schema_version": 1,
+          "status": {
+            "overall": "yellow",
+            "colors": [
+              "green",
+              "yellow",
+              "gray"
+            ],
+            "has_error": false,
+            "has_warning": true,
+            "is_processing": false,
+            "is_success": false,
+            "is_pending": true
+          },
+          "pipeline": {
+            "stages": [
+              {
+                "key": "unpack",
+                "code": "Р",
+                "label": "Распаковка",
+                "status": "green",
+                "is_error": false,
+                "is_warning": false,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": true
+              },
+              {
+                "key": "read",
+                "code": "Ч",
+                "label": "Чтение",
+                "status": "yellow",
+                "is_error": false,
+                "is_warning": true,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": false
+              },
+              {
+                "key": "check",
+                "code": "К",
+                "label": "Комплектность",
+                "status": "gray",
+                "is_error": false,
+                "is_warning": false,
+                "is_processing": false,
+                "is_pending": true,
+                "is_success": false
+              }
+            ],
+            "error_stages": [],
+            "warning_stages": [
+              "read"
+            ],
+            "processing_stages": [],
+            "pending_stages": [
+              "check"
+            ],
+            "problem_stages": [
+              "read"
+            ]
+          },
+          "semantic_type": {
+            "key": "working_docs",
+            "label": "Рабочая документация",
+            "detected_label": "Фрагмент чертежа / изображение",
+            "source": "ai_metadata.detected_type"
+          },
+          "uploaded_by": {
+            "full_name": "Смирнов Кирилл Андреевич",
+            "short_name": "Смирнов К.А.",
+            "filter_key": "смирнов кирилл андреевич",
+            "source": "metadata_details.authorName"
+          },
+          "technical_format": {
+            "extension": "png",
+            "category": "final_document",
+            "label": "Изображение / скан",
+            "is_container": false,
+            "is_archive": false,
+            "is_mail": false,
+            "is_folder": false,
+            "is_final_document": true,
+            "is_readable_document": true
+          },
+          "tree_context": {
+            "depth": 1,
+            "order_index": 1,
+            "parent_id": "node_9",
+            "ancestor_ids": [
+              "node_9"
+            ],
+            "ancestor_names": [
+              "OCR_сканы_и_контрольные_листы_К19.7z"
+            ],
+            "path_ids": [
+              "node_9",
+              "node_9_2"
+            ],
+            "path_names": [
+              "OCR_сканы_и_контрольные_листы_К19.7z",
+              "Схема_узла_монтажа.png"
+            ],
+            "path_label": "OCR_сканы_и_контрольные_листы_К19.7z / Схема_узла_монтажа.png",
+            "has_children": false
+          },
+          "filter_flags": {
+            "include_for_status_filter": true,
+            "include_for_pipeline_filter": true,
+            "include_for_semantic_filter": true,
+            "include_for_uploader_filter": true,
+            "include_for_format_filter": true,
+            "expand_ancestors_on_match": [
+              "node_9"
+            ]
+          }
+        }
+      },
+      {
+        "id": "node_9_3",
+        "name": "Контрольные_листы_проверки.tar",
+        "type": "tar",
+        "size": 1860000,
+        "pipeline_status": {
+          "unpack": "green",
+          "read": "green",
+          "check": "yellow"
+        },
+        "ai_metadata": {
+          "detected_type": "Архив контрольных листов",
+          "confidence": 92,
+          "error_message": "Один контрольный лист содержит замечание по комплектности."
+        },
+        "metadata_details": {
+          "sourceType": "Согласование РП",
+          "authorName": "Волкова Анна Петровна",
+          "authorRole": "estimator",
+          "uploadDate": "26.02.2026 11:23",
+          "originalComment": "TAR-архив контрольных листов проверки комплекта.",
+          "comments": [
+            {
+              "author": "Волкова Анна Петровна",
+              "date": "26.02.2026 11:23",
+              "text": "TAR-архив контрольных листов проверки комплекта."
+            }
+          ],
+          "crossLinks": [
+            {
+              "text": "Задание на АСОР Бриз Корпус 19",
+              "status": "green",
+              "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+            },
+            {
+              "text": "Пакет сметных расчетов РСС",
+              "status": "green",
+              "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+            }
+          ],
+          "logs": [
+            {
+              "time": "12.05 12:16:02",
+              "stage": "Распаковка",
+              "status": "green",
+              "text": "Файл принят в структуру вложений."
+            },
+            {
+              "time": "12.05 12:16:06",
+              "stage": "Чтение",
+              "status": "yellow",
+              "text": "Документ обработан с предупреждениями, требуется выборочная проверка."
+            }
+          ],
+          "compliance": [
+            {
+              "text": "Соответствие пакету комплектности проекта",
+              "status": "green"
+            }
+          ],
+          "pipelineTime": "2.7",
+          "textChunks": "18",
+          "llmModel": "Gemini 2.5 Flash",
+          "embeddingLogs": [
+            "[INFO] TreeMock: node inserted into demo state.",
+            "[INFO] Parser: 18 chunks prepared.",
+            "[INFO] Pipeline status: yellow."
+          ]
+        },
+        "children": [
+          {
+            "id": "node_9_3_1",
+            "name": "Лист_замечаний_комплектности.pdf",
+            "type": "pdf",
+            "size": 760000,
+            "pipeline_status": {
+              "unpack": "green",
+              "read": "green",
+              "check": "yellow"
+            },
+            "ai_metadata": {
+              "detected_type": "Согласование РП",
+              "confidence": 87,
+              "error_message": "В листе указано замечание по отсутствующему приложению."
+            },
+            "metadata_details": {
+              "sourceType": "Согласование РП",
+              "authorName": "Волкова Анна Петровна",
+              "authorRole": "estimator",
+              "uploadDate": "26.02.2026 11:24",
+              "originalComment": "PDF-лист замечаний по комплектности.",
+              "comments": [
+                {
+                  "author": "Волкова Анна Петровна",
+                  "date": "26.02.2026 11:24",
+                  "text": "PDF-лист замечаний по комплектности."
+                }
+              ],
+              "crossLinks": [
+                {
+                  "text": "Задание на АСОР Бриз Корпус 19",
+                  "status": "green",
+                  "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+                },
+                {
+                  "text": "Пакет сметных расчетов РСС",
+                  "status": "green",
+                  "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+                }
+              ],
+              "logs": [
+                {
+                  "time": "12.05 12:16:02",
+                  "stage": "Распаковка",
+                  "status": "green",
+                  "text": "Файл принят в структуру вложений."
+                },
+                {
+                  "time": "12.05 12:16:06",
+                  "stage": "Чтение",
+                  "status": "yellow",
+                  "text": "Документ обработан с предупреждениями, требуется выборочная проверка."
+                }
+              ],
+              "compliance": [
+                {
+                  "text": "Соответствие пакету комплектности проекта",
+                  "status": "green"
+                }
+              ],
+              "pipelineTime": "1.7",
+              "textChunks": "14",
+              "llmModel": "Gemini 2.5 Flash",
+              "embeddingLogs": [
+                "[INFO] TreeMock: node inserted into demo state.",
+                "[INFO] Parser: 14 chunks prepared.",
+                "[INFO] Pipeline status: yellow."
+              ]
+            },
+            "children": null,
+            "filter_metadata": {
+              "schema_version": 1,
+              "status": {
+                "overall": "yellow",
+                "colors": [
+                  "green",
+                  "yellow"
+                ],
+                "has_error": false,
+                "has_warning": true,
+                "is_processing": false,
+                "is_success": false,
+                "is_pending": false
+              },
+              "pipeline": {
+                "stages": [
+                  {
+                    "key": "unpack",
+                    "code": "Р",
+                    "label": "Распаковка",
+                    "status": "green",
+                    "is_error": false,
+                    "is_warning": false,
+                    "is_processing": false,
+                    "is_pending": false,
+                    "is_success": true
+                  },
+                  {
+                    "key": "read",
+                    "code": "Ч",
+                    "label": "Чтение",
+                    "status": "green",
+                    "is_error": false,
+                    "is_warning": false,
+                    "is_processing": false,
+                    "is_pending": false,
+                    "is_success": true
+                  },
+                  {
+                    "key": "check",
+                    "code": "К",
+                    "label": "Комплектность",
+                    "status": "yellow",
+                    "is_error": false,
+                    "is_warning": true,
+                    "is_processing": false,
+                    "is_pending": false,
+                    "is_success": false
+                  }
+                ],
+                "error_stages": [],
+                "warning_stages": [
+                  "check"
+                ],
+                "processing_stages": [],
+                "pending_stages": [],
+                "problem_stages": [
+                  "check"
+                ]
+              },
+              "semantic_type": {
+                "key": "rp_approval",
+                "label": "Согласование РП",
+                "detected_label": "Согласование РП",
+                "source": "ai_metadata.detected_type"
+              },
+              "uploaded_by": {
+                "full_name": "Волкова Анна Петровна",
+                "short_name": "Волкова А.П.",
+                "filter_key": "волкова анна петровна",
+                "source": "metadata_details.authorName"
+              },
+              "technical_format": {
+                "extension": "pdf",
+                "category": "final_document",
+                "label": "PDF документ",
+                "is_container": false,
+                "is_archive": false,
+                "is_mail": false,
+                "is_folder": false,
+                "is_final_document": true,
+                "is_readable_document": true
+              },
+              "tree_context": {
+                "depth": 2,
+                "order_index": 0,
+                "parent_id": "node_9_3",
+                "ancestor_ids": [
+                  "node_9",
+                  "node_9_3"
+                ],
+                "ancestor_names": [
+                  "OCR_сканы_и_контрольные_листы_К19.7z",
+                  "Контрольные_листы_проверки.tar"
+                ],
+                "path_ids": [
+                  "node_9",
+                  "node_9_3",
+                  "node_9_3_1"
+                ],
+                "path_names": [
+                  "OCR_сканы_и_контрольные_листы_К19.7z",
+                  "Контрольные_листы_проверки.tar",
+                  "Лист_замечаний_комплектности.pdf"
+                ],
+                "path_label": "OCR_сканы_и_контрольные_листы_К19.7z / Контрольные_листы_проверки.tar / Лист_замечаний_комплектности.pdf",
+                "has_children": false
+              },
+              "filter_flags": {
+                "include_for_status_filter": true,
+                "include_for_pipeline_filter": true,
+                "include_for_semantic_filter": true,
+                "include_for_uploader_filter": true,
+                "include_for_format_filter": true,
+                "expand_ancestors_on_match": [
+                  "node_9",
+                  "node_9_3"
+                ]
+              }
+            }
+          },
+          {
+            "id": "node_9_3_2",
+            "name": "Ведомость_контроля_объемов.xls",
+            "type": "xls",
+            "size": 980000,
+            "pipeline_status": {
+              "unpack": "green",
+              "read": "green",
+              "check": "green"
+            },
+            "ai_metadata": {
+              "detected_type": "Ведомость объемов работ",
+              "confidence": 93,
+              "error_message": null
+            },
+            "metadata_details": {
+              "sourceType": "Ведомость",
+              "authorName": "Мустафаева Эльвина Сейрановна",
+              "authorRole": "contractor",
+              "uploadDate": "26.02.2026 11:25",
+              "originalComment": "XLS-ведомость контроля объемов из TAR-архива.",
+              "comments": [
+                {
+                  "author": "Мустафаева Эльвина Сейрановна",
+                  "date": "26.02.2026 11:25",
+                  "text": "XLS-ведомость контроля объемов из TAR-архива."
+                }
+              ],
+              "crossLinks": [
+                {
+                  "text": "Задание на АСОР Бриз Корпус 19",
+                  "status": "green",
+                  "context": "В тексте текущего документа найдено указание на выполнение работ по заданию на АСОР для корпуса 19."
+                },
+                {
+                  "text": "Пакет сметных расчетов РСС",
+                  "status": "green",
+                  "context": "ИИ обнаружил ссылку на сметный пакет РСС как обязательное основание для проверки стоимости и объемов."
+                }
+              ],
+              "logs": [
+                {
+                  "time": "12.05 12:16:02",
+                  "stage": "Распаковка",
+                  "status": "green",
+                  "text": "Файл принят в структуру вложений."
+                },
+                {
+                  "time": "12.05 12:16:06",
+                  "stage": "Чтение",
+                  "status": "green",
+                  "text": "Документ успешно обработан и связан с пакетом."
+                }
+              ],
+              "compliance": [
+                {
+                  "text": "Соответствие пакету комплектности проекта",
+                  "status": "green"
+                }
+              ],
+              "pipelineTime": "2.2",
+              "textChunks": "45",
+              "llmModel": "Gemini 1.5 Pro (Heavy)",
+              "embeddingLogs": [
+                "[INFO] TreeMock: node inserted into demo state.",
+                "[INFO] Parser: 45 chunks prepared.",
+                "[SUCCESS] Pipeline status: green."
+              ]
+            },
+            "children": null,
+            "filter_metadata": {
+              "schema_version": 1,
+              "status": {
+                "overall": "green",
+                "colors": [
+                  "green"
+                ],
+                "has_error": false,
+                "has_warning": false,
+                "is_processing": false,
+                "is_success": true,
+                "is_pending": false
+              },
+              "pipeline": {
+                "stages": [
+                  {
+                    "key": "unpack",
+                    "code": "Р",
+                    "label": "Распаковка",
+                    "status": "green",
+                    "is_error": false,
+                    "is_warning": false,
+                    "is_processing": false,
+                    "is_pending": false,
+                    "is_success": true
+                  },
+                  {
+                    "key": "read",
+                    "code": "Ч",
+                    "label": "Чтение",
+                    "status": "green",
+                    "is_error": false,
+                    "is_warning": false,
+                    "is_processing": false,
+                    "is_pending": false,
+                    "is_success": true
+                  },
+                  {
+                    "key": "check",
+                    "code": "К",
+                    "label": "Комплектность",
+                    "status": "green",
+                    "is_error": false,
+                    "is_warning": false,
+                    "is_processing": false,
+                    "is_pending": false,
+                    "is_success": true
+                  }
+                ],
+                "error_stages": [],
+                "warning_stages": [],
+                "processing_stages": [],
+                "pending_stages": [],
+                "problem_stages": []
+              },
+              "semantic_type": {
+                "key": "rss_estimate",
+                "label": "РСС (сметы)",
+                "detected_label": "Ведомость объемов работ",
+                "source": "ai_metadata.detected_type"
+              },
+              "uploaded_by": {
+                "full_name": "Мустафаева Эльвина Сейрановна",
+                "short_name": "Мустафаева Э.С.",
+                "filter_key": "мустафаева эльвина сейрановна",
+                "source": "metadata_details.authorName"
+              },
+              "technical_format": {
+                "extension": "xls",
+                "category": "final_document",
+                "label": "Таблица Excel",
+                "is_container": false,
+                "is_archive": false,
+                "is_mail": false,
+                "is_folder": false,
+                "is_final_document": true,
+                "is_readable_document": true
+              },
+              "tree_context": {
+                "depth": 2,
+                "order_index": 1,
+                "parent_id": "node_9_3",
+                "ancestor_ids": [
+                  "node_9",
+                  "node_9_3"
+                ],
+                "ancestor_names": [
+                  "OCR_сканы_и_контрольные_листы_К19.7z",
+                  "Контрольные_листы_проверки.tar"
+                ],
+                "path_ids": [
+                  "node_9",
+                  "node_9_3",
+                  "node_9_3_2"
+                ],
+                "path_names": [
+                  "OCR_сканы_и_контрольные_листы_К19.7z",
+                  "Контрольные_листы_проверки.tar",
+                  "Ведомость_контроля_объемов.xls"
+                ],
+                "path_label": "OCR_сканы_и_контрольные_листы_К19.7z / Контрольные_листы_проверки.tar / Ведомость_контроля_объемов.xls",
+                "has_children": false
+              },
+              "filter_flags": {
+                "include_for_status_filter": true,
+                "include_for_pipeline_filter": true,
+                "include_for_semantic_filter": true,
+                "include_for_uploader_filter": true,
+                "include_for_format_filter": true,
+                "expand_ancestors_on_match": [
+                  "node_9",
+                  "node_9_3"
+                ]
+              }
+            }
+          }
+        ],
+        "filter_metadata": {
+          "schema_version": 1,
+          "status": {
+            "overall": "yellow",
+            "colors": [
+              "green",
+              "yellow"
+            ],
+            "has_error": false,
+            "has_warning": true,
+            "is_processing": false,
+            "is_success": false,
+            "is_pending": false
+          },
+          "pipeline": {
+            "stages": [
+              {
+                "key": "unpack",
+                "code": "Р",
+                "label": "Распаковка",
+                "status": "green",
+                "is_error": false,
+                "is_warning": false,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": true
+              },
+              {
+                "key": "read",
+                "code": "Ч",
+                "label": "Чтение",
+                "status": "green",
+                "is_error": false,
+                "is_warning": false,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": true
+              },
+              {
+                "key": "check",
+                "code": "К",
+                "label": "Комплектность",
+                "status": "yellow",
+                "is_error": false,
+                "is_warning": true,
+                "is_processing": false,
+                "is_pending": false,
+                "is_success": false
+              }
+            ],
+            "error_stages": [],
+            "warning_stages": [
+              "check"
+            ],
+            "processing_stages": [],
+            "pending_stages": [],
+            "problem_stages": [
+              "check"
+            ]
+          },
+          "semantic_type": {
+            "key": "other",
+            "label": "Другое",
+            "detected_label": "Архив контрольных листов",
+            "source": "ai_metadata.detected_type"
+          },
+          "uploaded_by": {
+            "full_name": "Волкова Анна Петровна",
+            "short_name": "Волкова А.П.",
+            "filter_key": "волкова анна петровна",
+            "source": "metadata_details.authorName"
+          },
+          "technical_format": {
+            "extension": "tar",
+            "category": "archive",
+            "label": "Архив .tar",
+            "is_container": true,
+            "is_archive": true,
+            "is_mail": false,
+            "is_folder": false,
+            "is_final_document": false,
+            "is_readable_document": false
+          },
+          "tree_context": {
+            "depth": 1,
+            "order_index": 2,
+            "parent_id": "node_9",
+            "ancestor_ids": [
+              "node_9"
+            ],
+            "ancestor_names": [
+              "OCR_сканы_и_контрольные_листы_К19.7z"
+            ],
+            "path_ids": [
+              "node_9",
+              "node_9_3"
+            ],
+            "path_names": [
+              "OCR_сканы_и_контрольные_листы_К19.7z",
+              "Контрольные_листы_проверки.tar"
+            ],
+            "path_label": "OCR_сканы_и_контрольные_листы_К19.7z / Контрольные_листы_проверки.tar",
+            "has_children": true
+          },
+          "filter_flags": {
+            "include_for_status_filter": true,
+            "include_for_pipeline_filter": true,
+            "include_for_semantic_filter": true,
+            "include_for_uploader_filter": true,
+            "include_for_format_filter": true,
+            "expand_ancestors_on_match": [
+              "node_9"
+            ]
+          }
+        }
+      }
+    ],
+    "filter_metadata": {
+      "schema_version": 1,
+      "status": {
+        "overall": "loading",
+        "colors": [
+          "green",
+          "loading",
+          "gray"
+        ],
+        "has_error": false,
+        "has_warning": false,
+        "is_processing": true,
+        "is_success": false,
+        "is_pending": true
+      },
+      "pipeline": {
+        "stages": [
+          {
+            "key": "unpack",
+            "code": "Р",
+            "label": "Распаковка",
+            "status": "green",
+            "is_error": false,
+            "is_warning": false,
+            "is_processing": false,
+            "is_pending": false,
+            "is_success": true
+          },
+          {
+            "key": "read",
+            "code": "Ч",
+            "label": "Чтение",
+            "status": "loading",
+            "is_error": false,
+            "is_warning": false,
+            "is_processing": true,
+            "is_pending": false,
+            "is_success": false
+          },
+          {
+            "key": "check",
+            "code": "К",
+            "label": "Комплектность",
+            "status": "gray",
+            "is_error": false,
+            "is_warning": false,
+            "is_processing": false,
+            "is_pending": true,
+            "is_success": false
+          }
+        ],
+        "error_stages": [],
+        "warning_stages": [],
+        "processing_stages": [
+          "read"
+        ],
+        "pending_stages": [
+          "check"
+        ],
+        "problem_stages": []
+      },
+      "semantic_type": {
+        "key": "other",
+        "label": "Другое",
+        "detected_label": "Архив сканов и контрольных листов",
+        "source": "ai_metadata.detected_type"
+      },
+      "uploaded_by": {
+        "full_name": "Смирнов Кирилл Андреевич",
+        "short_name": "Смирнов К.А.",
+        "filter_key": "смирнов кирилл андреевич",
+        "source": "metadata_details.authorName"
+      },
+      "technical_format": {
+        "extension": "7z",
+        "category": "archive",
+        "label": "Архив .7z",
+        "is_container": true,
+        "is_archive": true,
+        "is_mail": false,
+        "is_folder": false,
+        "is_final_document": false,
+        "is_readable_document": false
+      },
+      "tree_context": {
+        "depth": 0,
+        "order_index": 10,
+        "parent_id": null,
+        "ancestor_ids": [],
+        "ancestor_names": [],
+        "path_ids": [
+          "node_9"
+        ],
+        "path_names": [
+          "OCR_сканы_и_контрольные_листы_К19.7z"
+        ],
+        "path_label": "OCR_сканы_и_контрольные_листы_К19.7z",
+        "has_children": true
       },
       "filter_flags": {
         "include_for_status_filter": true,

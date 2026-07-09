@@ -616,7 +616,7 @@ const FILTER_STAGE_META = {
 };
 
 const FILTER_STATUS_PRIORITY = ['red', 'yellow', 'loading', 'gray', 'green'];
-const FILTER_CONTAINER_TYPES = ['zip', 'rar', '7z', 'msg', 'eml', 'folder', 'dir'];
+const FILTER_CONTAINER_TYPES = ['msg', 'zip', '7z', 'tar', 'rar'];
 
 const SEMANTIC_FILTER_RULES = [
   { key: 'asor_task', label: 'Задание на АСОР', patterns: ['асор'] },
@@ -643,6 +643,44 @@ function appendMockTreeChildren(parentId, children) {
   if (!parent) return;
   parent.children = Array.isArray(parent.children) ? parent.children : [];
   parent.children.push(...children);
+}
+
+function getNodeExtension(node = {}) {
+  return String(node.type || getExtensionFromName(node.name)).toLowerCase().replace(/^\./, '');
+}
+
+function isTreeContainerNode(node) {
+  return FILTER_CONTAINER_TYPES.includes(getNodeExtension(node));
+}
+
+function getRenderableTreeChildren(node) {
+  return isTreeContainerNode(node) && Array.isArray(node.children) ? node.children : [];
+}
+
+function hasRenderableTreeChildren(node) {
+  return getRenderableTreeChildren(node).length > 0;
+}
+
+function normalizeTreeContainerHierarchy(nodes = []) {
+  const normalizedNodes = [];
+
+  nodes.forEach(node => {
+    const normalizedChildren = Array.isArray(node.children)
+      ? normalizeTreeContainerHierarchy(node.children)
+      : [];
+
+    if (isTreeContainerNode(node)) {
+      node.children = normalizedChildren.length > 0 ? normalizedChildren : null;
+      normalizedNodes.push(node);
+      return;
+    }
+
+    node.children = null;
+    normalizedNodes.push(node);
+    normalizedNodes.push(...normalizedChildren);
+  });
+
+  return normalizedNodes;
 }
 
 const extendedTreeMockData = [
@@ -694,6 +732,279 @@ const extendedTreeMockData = [
       comments: []
     }),
     children: null
+  }
+];
+
+const formatCoverageTreeData = [
+  {
+    id: 'node_8',
+    name: 'Договорные_материалы_и_переписка_К19.rar',
+    type: 'rar',
+    size: 4380000,
+    pipeline_status: { unpack: 'green', read: 'yellow', check: 'yellow' },
+    ai_metadata: {
+      detected_type: 'Архив договорных материалов',
+      confidence: 91,
+      error_message: 'В архиве есть устаревшая редакция договора и письмо с уточнением КП.'
+    },
+    metadata_details: createMetadataDetails({
+      sourceType: 'Договор',
+      authorName: 'Шутько Павел Игоревич',
+      authorRole: 'contractor',
+      uploadDate: '26.02.2026 11:05',
+      originalComment: 'Архив договорных материалов подрядчика с письмом-уточнением.',
+      status: 'yellow',
+      pipelineTime: '4.1',
+      textChunks: '42',
+      llmModel: 'Gemini 2.5 Flash'
+    }),
+    children: [
+      {
+        id: 'node_8_1',
+        name: 'Договор_поставки_редакция_01.doc',
+        type: 'doc',
+        size: 920000,
+        pipeline_status: { unpack: 'green', read: 'yellow', check: 'yellow' },
+        ai_metadata: {
+          detected_type: 'Договор',
+          confidence: 86,
+          error_message: 'Документ похож на устаревшую редакцию договора поставки.'
+        },
+        metadata_details: createMetadataDetails({
+          sourceType: 'Договор',
+          authorName: 'Шутько Павел Игоревич',
+          authorRole: 'contractor',
+          uploadDate: '26.02.2026 11:06',
+          originalComment: 'DOC-версия договора поставки для сверки с актуальной редакцией.',
+          status: 'yellow',
+          pipelineTime: '2.4',
+          textChunks: '38',
+          llmModel: 'Gemini 2.5 Flash'
+        }),
+        children: null
+      },
+      {
+        id: 'node_8_2',
+        name: 'Письмо_поставщика_с_уточнением_КП.msg',
+        type: 'msg',
+        size: 1180000,
+        pipeline_status: { unpack: 'green', read: 'green', check: 'yellow' },
+        ai_metadata: {
+          detected_type: 'Почтовое сообщение с вложениями',
+          confidence: 94,
+          error_message: 'Во вложении найдено КП, требующее сверки с договором.'
+        },
+        metadata_details: createMetadataDetails({
+          sourceType: 'Согласование РП',
+          authorName: 'Волкова Анна Петровна',
+          authorRole: 'estimator',
+          uploadDate: '26.02.2026 11:08',
+          originalComment: 'Письмо поставщика с уточнением коммерческого предложения.',
+          status: 'yellow',
+          pipelineTime: '2.9',
+          textChunks: '21',
+          llmModel: 'Gemini 2.5 Flash'
+        }),
+        children: [
+          {
+            id: 'node_8_2_1',
+            name: 'КП_поставщика_№142.xls',
+            type: 'xls',
+            size: 1340000,
+            pipeline_status: { unpack: 'green', read: 'yellow', check: 'yellow' },
+            ai_metadata: {
+              detected_type: 'Коммерческое предложение (КП)',
+              confidence: 88,
+              error_message: 'Стоимость оборудования требует сверки с лимитами АСОР.'
+            },
+            metadata_details: createMetadataDetails({
+              sourceType: 'Коммерческое предложение (КП)',
+              authorName: 'Шутько Павел Игоревич',
+              authorRole: 'contractor',
+              uploadDate: '26.02.2026 11:09',
+              originalComment: 'XLS-таблица коммерческого предложения поставщика.',
+              status: 'yellow',
+              pipelineTime: '3.6',
+              textChunks: '73',
+              llmModel: 'Gemini 1.5 Pro (Heavy)'
+            }),
+            children: null
+          },
+          {
+            id: 'node_8_2_2',
+            name: 'Фото_маркировки_оборудования.jpeg',
+            type: 'jpeg',
+            size: 2280000,
+            pipeline_status: { unpack: 'green', read: 'loading', check: 'gray' },
+            ai_metadata: {
+              detected_type: 'Фотофиксация / скан обследования',
+              confidence: 70,
+              error_message: 'Изображение находится в OCR-обработке.'
+            },
+            metadata_details: createMetadataDetails({
+              sourceType: 'Другое',
+              authorName: 'Шутько Павел Игоревич',
+              authorRole: 'contractor',
+              uploadDate: '26.02.2026 11:10',
+              originalComment: 'JPEG-фото маркировки оборудования для подтверждения позиции КП.',
+              status: 'loading',
+              pipelineTime: '3.0',
+              textChunks: '3',
+              llmModel: 'Gemini 2.5 Flash',
+              comments: []
+            }),
+            children: null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'node_9',
+    name: 'OCR_сканы_и_контрольные_листы_К19.7z',
+    type: '7z',
+    size: 5120000,
+    pipeline_status: { unpack: 'green', read: 'loading', check: 'gray' },
+    ai_metadata: {
+      detected_type: 'Архив сканов и контрольных листов',
+      confidence: 90,
+      error_message: 'Часть изображений еще проходит OCR.'
+    },
+    metadata_details: createMetadataDetails({
+      sourceType: 'Другое',
+      authorName: 'Смирнов Кирилл Андреевич',
+      authorRole: 'estimator',
+      uploadDate: '26.02.2026 11:18',
+      originalComment: 'Архив с OCR-сканами, текстовым протоколом и контрольными листами.',
+      status: 'loading',
+      pipelineTime: '5.2',
+      textChunks: '31',
+      llmModel: 'Gemini 2.5 Flash',
+      comments: []
+    }),
+    children: [
+      {
+        id: 'node_9_1',
+        name: 'Протокол_OCR_распознавания.txt',
+        type: 'txt',
+        size: 180000,
+        pipeline_status: { unpack: 'green', read: 'green', check: 'green' },
+        ai_metadata: {
+          detected_type: 'Текстовый файл',
+          confidence: 96,
+          error_message: null
+        },
+        metadata_details: createMetadataDetails({
+          sourceType: 'Другое',
+          authorName: 'Смирнов Кирилл Андреевич',
+          authorRole: 'estimator',
+          uploadDate: '26.02.2026 11:19',
+          originalComment: 'TXT-протокол распознавания сканов для проверки пайплайна.',
+          status: 'green',
+          pipelineTime: '0.8',
+          textChunks: '9',
+          llmModel: 'Gemini 2.5 Flash'
+        }),
+        children: null
+      },
+      {
+        id: 'node_9_2',
+        name: 'Схема_узла_монтажа.png',
+        type: 'png',
+        size: 1640000,
+        pipeline_status: { unpack: 'green', read: 'yellow', check: 'gray' },
+        ai_metadata: {
+          detected_type: 'Фрагмент чертежа / изображение',
+          confidence: 74,
+          error_message: 'Размерные подписи на PNG распознаны частично.'
+        },
+        metadata_details: createMetadataDetails({
+          sourceType: 'Рабочая документация',
+          authorName: 'Смирнов Кирилл Андреевич',
+          authorRole: 'estimator',
+          uploadDate: '26.02.2026 11:20',
+          originalComment: 'PNG-схема монтажного узла для OCR-проверки.',
+          status: 'yellow',
+          pipelineTime: '3.3',
+          textChunks: '5',
+          llmModel: 'Gemini 2.5 Flash'
+        }),
+        children: null
+      },
+      {
+        id: 'node_9_3',
+        name: 'Контрольные_листы_проверки.tar',
+        type: 'tar',
+        size: 1860000,
+        pipeline_status: { unpack: 'green', read: 'green', check: 'yellow' },
+        ai_metadata: {
+          detected_type: 'Архив контрольных листов',
+          confidence: 92,
+          error_message: 'Один контрольный лист содержит замечание по комплектности.'
+        },
+        metadata_details: createMetadataDetails({
+          sourceType: 'Согласование РП',
+          authorName: 'Волкова Анна Петровна',
+          authorRole: 'estimator',
+          uploadDate: '26.02.2026 11:23',
+          originalComment: 'TAR-архив контрольных листов проверки комплекта.',
+          status: 'yellow',
+          pipelineTime: '2.7',
+          textChunks: '18',
+          llmModel: 'Gemini 2.5 Flash'
+        }),
+        children: [
+          {
+            id: 'node_9_3_1',
+            name: 'Лист_замечаний_комплектности.pdf',
+            type: 'pdf',
+            size: 760000,
+            pipeline_status: { unpack: 'green', read: 'green', check: 'yellow' },
+            ai_metadata: {
+              detected_type: 'Согласование РП',
+              confidence: 87,
+              error_message: 'В листе указано замечание по отсутствующему приложению.'
+            },
+            metadata_details: createMetadataDetails({
+              sourceType: 'Согласование РП',
+              authorName: 'Волкова Анна Петровна',
+              authorRole: 'estimator',
+              uploadDate: '26.02.2026 11:24',
+              originalComment: 'PDF-лист замечаний по комплектности.',
+              status: 'yellow',
+              pipelineTime: '1.7',
+              textChunks: '14',
+              llmModel: 'Gemini 2.5 Flash'
+            }),
+            children: null
+          },
+          {
+            id: 'node_9_3_2',
+            name: 'Ведомость_контроля_объемов.xls',
+            type: 'xls',
+            size: 980000,
+            pipeline_status: { unpack: 'green', read: 'green', check: 'green' },
+            ai_metadata: {
+              detected_type: 'Ведомость объемов работ',
+              confidence: 93,
+              error_message: null
+            },
+            metadata_details: createMetadataDetails({
+              sourceType: 'Ведомость',
+              authorName: 'Мустафаева Эльвина Сейрановна',
+              authorRole: 'contractor',
+              uploadDate: '26.02.2026 11:25',
+              originalComment: 'XLS-ведомость контроля объемов из TAR-архива.',
+              status: 'green',
+              pipelineTime: '2.2',
+              textChunks: '45',
+              llmModel: 'Gemini 1.5 Pro (Heavy)'
+            }),
+            children: null
+          }
+        ]
+      }
+    ]
   }
 ];
 
@@ -909,7 +1220,10 @@ appendMockTreeChildren('node_5', [
   }
 ]);
 
-treeMockData.push(...extendedTreeMockData);
+treeMockData.push(...extendedTreeMockData, ...formatCoverageTreeData);
+const normalizedTreeMockData = normalizeTreeContainerHierarchy(treeMockData);
+treeMockData.length = 0;
+treeMockData.push(...normalizedTreeMockData);
 refreshTreeFilterMetadata();
 
 // Хранилище обработчиков событий выбора файлов (Event Bridge)
@@ -918,8 +1232,8 @@ let activeProblemIndex = 0;
 let treeSearchQuery = '';
 let treeAppliedFilters = {};
 let treeFilterSubscriptionBound = false;
-let treeStatsExpanded = false;
 let treeOkSummaryDismissed = false;
+let treeSummaryExpanded = false;
 
 /**
  * Инициализирует и отрисовывает дерево файлов на Вкладке 2
@@ -942,6 +1256,7 @@ function renderTreeShell(treeRoot) {
   const treeStats = getTreeStats(treeMockData);
   const treeViewContext = createTreeViewContext(treeMockData, treeSearchQuery, treeAppliedFilters);
   if (problems.length > 0) treeOkSummaryDismissed = false;
+  renderTreeStatsCards(treeStats);
 
   treeRoot.innerHTML = `
     <div class="tree-shell">
@@ -949,7 +1264,6 @@ function renderTreeShell(treeRoot) {
         <div class="tree-toolbar">
           <div class="tree-toolbar-main">
             <div class="tree-toolbar-title">Структура вложений</div>
-            ${renderTreeStatsToggle()}
           </div>
           <div class="tree-status-legend" aria-label="Легенда статусов обработки">
             <span class="legend-item"><span class="tree-status-empty"></span> Выполнено</span>
@@ -958,7 +1272,6 @@ function renderTreeShell(treeRoot) {
             <span class="legend-item"><span class="tree-status-dot status-failed"></span> Невыполнено</span>
           </div>
         </div>
-        ${treeStatsExpanded ? renderTreeStats(treeStats) : ''}
         ${renderTreeSummary(problems, criticalCount, warningCount)}
         ${renderTreeTools(treeViewContext)}
       </div>
@@ -971,28 +1284,6 @@ function renderTreeShell(treeRoot) {
         </div>
       </div>
     </div>
-  `;
-}
-
-function renderTreeStatsToggle() {
-  const label = treeStatsExpanded ? 'Свернуть сводную статистику' : 'Показать сводную статистику';
-  const icon = treeStatsExpanded
-    ? '<path d="M5 13.5 10 8.5l5 5"></path>'
-    : '<path d="M5 7.5 10 12.5l5-5"></path>';
-
-  return `
-    <button
-      type="button"
-      class="tree-stats-toggle ${treeStatsExpanded ? 'is-expanded' : ''}"
-      id="tree-stats-toggle"
-      aria-label="${label}"
-      title="${label}"
-      aria-expanded="${treeStatsExpanded ? 'true' : 'false'}"
-    >
-      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-        ${icon}
-      </svg>
-    </button>
   `;
 }
 
@@ -1021,6 +1312,11 @@ function getTreeStats(nodes) {
   ).length;
   const errors = flatNodes.filter(node => node.filter_metadata?.status?.has_error).length;
   const completenessOk = flatNodes.filter(node => node.pipeline_status?.check === 'green').length;
+  const processing = flatNodes.filter(node => {
+    const statuses = Object.values(node.pipeline_status || {});
+    return statuses.includes('loading') || statuses.includes('gray');
+  }).length;
+  const requirements = getTreeRequirementStats(flatNodes);
 
   return {
     total,
@@ -1030,7 +1326,10 @@ function getTreeStats(nodes) {
     warningsPct: getPercent(warnings, total),
     errors,
     errorsPct: getPercent(errors, total),
-    completenessPct: getPercent(completenessOk, total)
+    processing,
+    completenessPct: getPercent(completenessOk, total),
+    requirements,
+    overall: getOverallDocumentStatus({ total, warnings, errors, processing, requirements })
   };
 }
 
@@ -1039,37 +1338,200 @@ function getPercent(value, total) {
   return Math.round((value / total) * 100);
 }
 
-function renderTreeStats(stats) {
+function getTreeRequirementStats(nodes) {
+  const uniqueRequirements = new Map();
+
+  nodes.forEach(node => {
+    const details = node.metadata_details || {};
+    [...(details.compliance || []), ...(details.crossLinks || [])].forEach(item => {
+      if (!item?.text) return;
+      const key = item.text.toLowerCase();
+      if (!uniqueRequirements.has(key)) {
+        uniqueRequirements.set(key, {
+          text: item.text,
+          status: item.status || 'gray'
+        });
+        return;
+      }
+
+      const current = uniqueRequirements.get(key);
+      if (current.status !== 'red' && item.status === 'red') current.status = 'red';
+      if (current.status === 'green' && item.status === 'yellow') current.status = 'yellow';
+    });
+  });
+
+  const items = Array.from(uniqueRequirements.values());
+  const total = items.length;
+  const closed = items.filter(item => item.status === 'green').length;
+  const missing = items.filter(item => item.status === 'red').length;
+
+  return {
+    total,
+    closed,
+    missing,
+    closedPct: getPercent(closed, total)
+  };
+}
+
+function getOverallDocumentStatus({ total, warnings, errors, processing, requirements }) {
+  if (errors > 0 || requirements.missing > 0) {
+    return {
+      key: 'blocked',
+      apiStatus: 'Blocked',
+      stageStatus: 'ERROR',
+      tone: 'error',
+      title: 'Комплектность не подтверждена',
+      description: 'Обнаружены критические ошибки или отсутствуют обязательные документы. Дальнейшая обработка невозможна без вмешательства.',
+      icon: '<path d="M12 8v5"></path><path d="M12 16.5h.01"></path><path d="M10.2 4.9 3.4 17.1c-.7 1.2.2 2.7 1.6 2.7h14c1.4 0 2.3-1.5 1.6-2.7L13.8 4.9c-.8-1.3-2.8-1.3-3.6 0Z"></path>'
+    };
+  }
+
+  if (processing > 0 || total === 0) {
+    return {
+      key: 'processing',
+      apiStatus: 'Processing',
+      stageStatus: 'PROCESSING',
+      tone: 'processing',
+      title: 'Выполняется проверка комплектности',
+      description: 'Документ проходит стадии распаковки, чтения и проверки комплектности. Пожалуйста, подождите завершения процесса.',
+      icon: '<path d="M12 3a9 9 0 1 0 9 9"></path><path d="M21 3v6h-6"></path>'
+    };
+  }
+
+  if (warnings > 0) {
+    return {
+      key: 'manual_review',
+      apiStatus: 'Manual Review',
+      stageStatus: 'REVIEW',
+      tone: 'warning',
+      title: 'Требуется ручная проверка',
+      description: 'Система распознала документы, но некоторые позиции требуют ручного подтверждения сметчиком.',
+      icon: '<path d="M12 8v5"></path><path d="M12 16.5h.01"></path><path d="M10.2 4.9 3.4 17.1c-.7 1.2.2 2.7 1.6 2.7h14c1.4 0 2.3-1.5 1.6-2.7L13.8 4.9c-.8-1.3-2.8-1.3-3.6 0Z"></path>'
+    };
+  }
+
+  return {
+    key: 'allowed',
+    apiStatus: 'Allowed',
+    stageStatus: 'Done',
+    tone: 'success',
+    title: 'Комплектность подтверждена',
+    description: 'Все обязательные требования закрыты распознанными документами. РВЕ можно пропускать дальше по процессу.',
+    icon: '<path d="M12 3.8 19 6.8v5.1c0 4.1-2.8 7.4-7 8.3-4.2-.9-7-4.2-7-8.3V6.8z"></path><path d="m8.8 12.2 2.1 2.1 4.5-4.8"></path>'
+  };
+}
+
+function renderTreeStatsCards(stats) {
+  const summaryRoot = document.getElementById('tree-summary-cards-root');
+  if (!summaryRoot) return;
+  const requirementsNote = stats.requirements.missing > 0
+    ? 'Есть обязательные требования без вложений'
+    : 'Все обязательные требования закрыты';
+  const profileNote = stats.overall.key === 'blocked'
+    ? 'Профиль содержит незакрытые обязательные правила'
+    : 'Все обязательные правила профиля закрыты найденными вложениями';
+
+  summaryRoot.innerHTML = `
+    <section class="rve-dashboard-card rve-dashboard-${stats.overall.tone} ${treeSummaryExpanded ? 'is-summary-expanded' : 'is-summary-collapsed'}" aria-label="Общий статус и сводная статистика РВЕ">
+      ${renderOverallDocumentStatus(stats)}
+      <section class="rve-summary-cards" id="rve-summary-cards" aria-label="Сводная статистика по структуре вложений" aria-hidden="${treeSummaryExpanded ? 'false' : 'true'}">
+        ${renderRveSummaryCard({
+          tone: 'requirements',
+          label: 'Требования',
+          value: `${stats.requirements.closed}/${stats.requirements.missing}`,
+          note: requirementsNote
+        })}
+        ${renderRveSummaryCard({
+          tone: 'complete',
+          label: 'Комплектность',
+          value: `${stats.completenessPct}%`,
+          note: 'по проверке обязательных вложений',
+          progress: stats.completenessPct
+        })}
+        ${renderRveSummaryCard({
+          tone: 'documents',
+          label: 'Документы',
+          value: stats.total,
+          note: 'документов'
+        })}
+        ${renderRveSummaryCard({
+          tone: 'processing',
+          label: 'В обработке',
+          value: stats.processing,
+          note: 'ожидают завершения анализа'
+        })}
+        ${renderRveSummaryCard({
+          tone: 'warnings',
+          label: 'Предупреждения',
+          value: stats.warnings,
+          note: 'требуют внимания'
+        })}
+        ${renderRveSummaryCard({
+          tone: 'errors',
+          label: 'Ошибки',
+          value: stats.errors,
+          note: 'критических ошибок'
+        })}
+        ${renderRveSummaryCard({
+          tone: 'profile',
+          label: 'Профиль проверки',
+          value: 'АСОР / ПИР v3',
+          note: profileNote
+        })}
+      </section>
+    </section>
+  `;
+
+  const summaryStatusCard = summaryRoot.querySelector('.overall-status-card');
+  if (summaryStatusCard) {
+    summaryStatusCard.addEventListener('click', () => {
+      treeSummaryExpanded = !treeSummaryExpanded;
+      renderTreeStatsCards(getTreeStats(treeMockData));
+    });
+  }
+}
+
+function renderOverallDocumentStatus(stats) {
+  const { overall } = stats;
+
   return `
-    <div class="tree-stats-strip" aria-label="Сводная статистика по структуре вложений">
-      <div class="tree-stat-item">
-        <span class="tree-stat-label">Документов</span>
-        <strong class="tree-stat-value">${stats.total}</strong>
-        <span class="tree-stat-note">всего</span>
-      </div>
-      <div class="tree-stat-item stat-success">
-        <span class="tree-stat-label">Обработано</span>
-        <strong class="tree-stat-value">${stats.processed}</strong>
-        <span class="tree-stat-note">${stats.processedPct}%</span>
-      </div>
-      <div class="tree-stat-item stat-warning">
-        <span class="tree-stat-label">Предупр.</span>
-        <strong class="tree-stat-value">${stats.warnings}</strong>
-        <span class="tree-stat-note">${stats.warningsPct}%</span>
-      </div>
-      <div class="tree-stat-item stat-error">
-        <span class="tree-stat-label">Ошибки</span>
-        <strong class="tree-stat-value">${stats.errors}</strong>
-        <span class="tree-stat-note">${stats.errorsPct}%</span>
-      </div>
-      <div class="tree-stat-item tree-stat-completeness">
-        <span class="tree-stat-label">Комплектность</span>
-        <strong class="tree-stat-value">${stats.completenessPct}%</strong>
-        <span class="tree-stat-progress" aria-hidden="true">
-          <span style="width: ${stats.completenessPct}%"></span>
+    <section class="overall-status-card overall-${overall.tone}" aria-label="Общий статус РВЕ">
+      <button
+        type="button"
+        class="overall-status-icon"
+        id="rve-summary-toggle"
+        aria-label="${treeSummaryExpanded ? 'Свернуть сводную статистику' : 'Развернуть сводную статистику'}"
+        aria-controls="rve-summary-cards"
+        aria-expanded="${treeSummaryExpanded ? 'true' : 'false'}"
+        title="${treeSummaryExpanded ? 'Свернуть сводную статистику' : 'Развернуть сводную статистику'}"
+      >
+        <span class="overall-status-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            ${overall.icon}
+          </svg>
         </span>
+        <span class="overall-summary-toggle-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            ${treeSummaryExpanded ? '<path d="m7 15 5-5 5 5"></path>' : '<path d="m7 9 5 5 5-5"></path>'}
+          </svg>
+        </span>
+      </button>
+      <div class="overall-status-main">
+        <strong class="overall-status-title">${overall.title}</strong>
+        <span class="overall-status-description">${overall.description}</span>
       </div>
-    </div>
+    </section>
+  `;
+}
+
+function renderRveSummaryCard({ tone, label, value, note, progress = null }) {
+  return `
+    <article class="rve-summary-card rve-summary-${tone}">
+      <span class="rve-summary-label">${label}</span>
+      <strong class="rve-summary-value">${value}</strong>
+      ${progress !== null ? `<span class="rve-summary-progress" aria-hidden="true"><span style="width: ${progress}%"></span></span>` : ''}
+      <span class="rve-summary-note">${note}</span>
+    </article>
   `;
 }
 
@@ -1181,20 +1643,20 @@ function enrichTreeFilterMetadata(nodes, ancestors = []) {
         path_ids: pathNodes.map(item => item.id),
         path_names: pathNodes.map(item => item.name),
         path_label: pathNodes.map(item => item.name).join(' / '),
-        has_children: Boolean(node.children && node.children.length > 0)
+        has_children: hasRenderableTreeChildren(node)
       },
       filter_flags: {
-        include_for_status_filter: true,
-        include_for_pipeline_filter: true,
-        include_for_semantic_filter: true,
-        include_for_uploader_filter: Boolean(uploader.full_name),
-        include_for_format_filter: true,
+      include_for_status_filter: true,
+      include_for_semantic_filter: true,
+      include_for_uploader_filter: Boolean(uploader.full_name),
+      include_for_format_filter: true,
         expand_ancestors_on_match: ancestors.map(item => item.id)
       }
     };
 
-    if (node.children && node.children.length > 0) {
-      enrichTreeFilterMetadata(node.children, pathNodes);
+    const renderableChildren = getRenderableTreeChildren(node);
+    if (renderableChildren.length > 0) {
+      enrichTreeFilterMetadata(renderableChildren, pathNodes);
     }
   });
 }
@@ -1250,19 +1712,15 @@ function getUploaderFilter(node) {
 }
 
 function getTechnicalFormatFilter(node) {
-  const extension = (node.type || getExtensionFromName(node.name)).toLowerCase();
-  const hasChildren = Boolean(node.children && node.children.length > 0);
-  const isContainer = FILTER_CONTAINER_TYPES.includes(extension) || hasChildren;
+  const extension = getNodeExtension(node);
+  const isContainer = isTreeContainerNode(node);
   let category = 'final_document';
   let label = 'Конечный документ';
 
-  if (['folder', 'dir'].includes(extension)) {
-    category = 'folder';
-    label = 'Папка';
-  } else if (['zip', 'rar', '7z'].includes(extension)) {
+  if (['zip', 'rar', '7z', 'tar'].includes(extension)) {
     category = 'archive';
     label = `Архив .${extension}`;
-  } else if (['msg', 'eml'].includes(extension)) {
+  } else if (extension === 'msg') {
     category = 'mail';
     label = 'Почтовое сообщение';
   } else if (['xlsx', 'xls'].includes(extension)) {
@@ -1284,7 +1742,7 @@ function getTechnicalFormatFilter(node) {
     is_container: isContainer,
     is_archive: category === 'archive',
     is_mail: category === 'mail',
-    is_folder: category === 'folder',
+    is_folder: false,
     is_final_document: !isContainer,
     is_readable_document: ['docx', 'doc', 'xlsx', 'xls', 'pdf', 'txt', 'jpg', 'jpeg', 'png'].includes(extension)
   };
@@ -1348,8 +1806,9 @@ function walkSearchTree(nodes, context, ancestors) {
 
   nodes.forEach(node => {
     const ownMatch = doesNodeMatchSearch(node, context.query) && doesNodeMatchFilters(node, context.filters);
-    const childHasMatch = node.children && node.children.length > 0
-      ? walkSearchTree(node.children, context, [...ancestors, node])
+    const renderableChildren = getRenderableTreeChildren(node);
+    const childHasMatch = renderableChildren.length > 0
+      ? walkSearchTree(renderableChildren, context, [...ancestors, node])
       : false;
     const hasVisibleMatch = ownMatch || childHasMatch;
 
@@ -1361,9 +1820,9 @@ function walkSearchTree(nodes, context, ancestors) {
         context.expandedIds.add(ancestor.id);
       });
 
-      if (context.isSearchActive && !context.isFilterActive && node.children && node.children.length > 0) {
+      if (context.isSearchActive && !context.isFilterActive && renderableChildren.length > 0) {
         context.expandedIds.add(node.id);
-        addDescendantVisibility(node.children, context);
+        addDescendantVisibility(renderableChildren, context);
       }
     }
 
@@ -1381,9 +1840,10 @@ function walkSearchTree(nodes, context, ancestors) {
 function addDescendantVisibility(nodes, context) {
   nodes.forEach(node => {
     context.visibleIds.add(node.id);
-    if (node.children && node.children.length > 0) {
+    const renderableChildren = getRenderableTreeChildren(node);
+    if (renderableChildren.length > 0) {
       context.expandedIds.add(node.id);
-      addDescendantVisibility(node.children, context);
+      addDescendantVisibility(renderableChildren, context);
     }
   });
 }
@@ -1429,8 +1889,6 @@ function doesNodeMatchFilterValue(node, groupKey, value) {
   switch (groupKey) {
     case 'status':
       return metadata.status?.overall === value;
-    case 'pipeline':
-      return (metadata.pipeline?.stages || []).some(stage => `${stage.key}:${stage.status}` === value);
     case 'semantic':
       return metadata.semantic_type?.key === value;
     case 'uploader':
@@ -1445,7 +1903,6 @@ function doesNodeMatchFilterValue(node, groupKey, value) {
 function buildTreeFilterIndex(nodes) {
   const index = {
     statuses: new Map(),
-    stages: new Map(),
     semantic_types: new Map(),
     uploaders: new Map(),
     technical_formats: new Map()
@@ -1456,9 +1913,6 @@ function buildTreeFilterIndex(nodes) {
     if (!metadata) return;
 
     addFilterIndexItem(index.statuses, metadata.status.overall, getStatusFilterLabel(metadata.status.overall), node.id);
-    metadata.pipeline.stages.forEach(stage => {
-      addFilterIndexItem(index.stages, `${stage.key}:${stage.status}`, `${stage.label}: ${getStatusFilterLabel(stage.status)}`, node.id);
-    });
     addFilterIndexItem(index.semantic_types, metadata.semantic_type.key, metadata.semantic_type.label, node.id);
     addFilterIndexItem(index.uploaders, metadata.uploaded_by.filter_key, metadata.uploaded_by.short_name, node.id);
     addFilterIndexItem(index.technical_formats, metadata.technical_format.category, metadata.technical_format.label, node.id);
@@ -1490,8 +1944,9 @@ function getStatusFilterLabel(status) {
 function walkTree(nodes, callback) {
   nodes.forEach(node => {
     callback(node);
-    if (node.children && node.children.length > 0) {
-      walkTree(node.children, callback);
+    const renderableChildren = getRenderableTreeChildren(node);
+    if (renderableChildren.length > 0) {
+      walkTree(renderableChildren, callback);
     }
   });
 }
@@ -1589,29 +2044,32 @@ function getTreeRowAttentionClass(aggregateStatus) {
 
 function hasProblemInBranch(node) {
   if (getNodeSeverity(node)) return true;
-  return Boolean(node.children && node.children.some(child => hasProblemInBranch(child)));
+  return getRenderableTreeChildren(node).some(child => hasProblemInBranch(child));
 }
 
 function collectProblemNodes(nodes, result = []) {
   nodes.forEach(node => {
     const severity = getNodeSeverity(node);
     if (severity) result.push({ id: node.id, severity });
-    if (node.children && node.children.length > 0) {
-      collectProblemNodes(node.children, result);
+    const renderableChildren = getRenderableTreeChildren(node);
+    if (renderableChildren.length > 0) {
+      collectProblemNodes(renderableChildren, result);
     }
   });
   return result;
 }
 
 function getFileTypeIconMeta(node) {
-  const extension = (node.type || getExtensionFromName(node.name)).toLowerCase();
+  const extension = getNodeExtension(node);
 
-  if (['msg', 'eml'].includes(extension)) return { className: 'format-msg', label: 'MSG' };
-  if (['zip', 'rar', '7z'].includes(extension)) return { className: 'format-zip', label: 'ZIP' };
+  if (extension === 'msg') return { className: 'format-msg', label: 'MSG' };
+  if (['zip', 'rar', '7z', 'tar'].includes(extension)) return { className: 'format-zip', label: extension.toUpperCase() };
   if (['xlsx', 'xls'].includes(extension)) return { className: 'format-xls', label: 'XLS' };
   if (['docx', 'doc'].includes(extension)) return { className: 'format-doc', label: 'DOC' };
   if (extension === 'pdf') return { className: 'format-pdf', label: 'PDF' };
-  if (['jpg', 'jpeg', 'png'].includes(extension)) return { className: 'format-jpg', label: 'JPG' };
+  if (['jpg', 'jpeg'].includes(extension)) return { className: 'format-jpg', label: 'JPG' };
+  if (extension === 'png') return { className: 'format-jpg', label: 'PNG' };
+  if (extension === 'txt') return { className: 'format-file', label: 'TXT' };
 
   return { className: 'format-file', label: 'FILE' };
 }
@@ -1632,7 +2090,8 @@ function buildTreeHTML(nodes, depth, searchContext = createTreeSearchContext([],
   return nodes.map(node => {
     if (searchContext.isActive && !searchContext.visibleIds.has(node.id)) return '';
 
-    const hasChildren = node.children && node.children.length > 0;
+    const renderableChildren = getRenderableTreeChildren(node);
+    const hasChildren = renderableChildren.length > 0;
     const TREE_BASE_INDENT = 12;
     const TREE_DEPTH_INDENT = 32;
     const paddingLeft = TREE_BASE_INDENT + depth * TREE_DEPTH_INDENT; // Изолированный отступ для структуры дерева
@@ -1642,7 +2101,7 @@ function buildTreeHTML(nodes, depth, searchContext = createTreeSearchContext([],
     const isActive = window.activeTreeNodeId === node.id;
     const detectedType = node.ai_metadata?.detected_type || 'Тип не определен';
     const severity = getNodeSeverity(node);
-    const branchHasProblem = hasChildren && node.children.some(child => hasProblemInBranch(child));
+    const branchHasProblem = hasChildren && renderableChildren.some(child => hasProblemInBranch(child));
     const aggregateStatus = getAggregateProcessingStatus(node.pipeline_status, branchHasProblem && !severity);
     const fileIconMeta = getFileTypeIconMeta(node);
     const fileIconStatusLabel = translateAggregateStatus(aggregateStatus);
@@ -1689,7 +2148,7 @@ function buildTreeHTML(nodes, depth, searchContext = createTreeSearchContext([],
         <!-- Рекурсивный рендеринг потомков -->
         ${hasChildren ? `
           <ul class="nested-tree-group">
-            ${buildTreeHTML(node.children, depth + 1, searchContext)}
+            ${buildTreeHTML(renderableChildren, depth + 1, searchContext)}
           </ul>
         ` : ''}
       </li>
@@ -1740,17 +2199,6 @@ function setupTreeInteractions() {
       navigateProblem(direction);
     });
   });
-
-  const statsToggle = document.getElementById('tree-stats-toggle');
-  if (statsToggle) {
-    statsToggle.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      treeStatsExpanded = !treeStatsExpanded;
-      renderTreeShell(treeRoot);
-      setupTreeInteractions();
-    });
-  }
 
   const summaryCloseButton = document.getElementById('tree-summary-close');
   if (summaryCloseButton) {
@@ -1950,7 +2398,12 @@ function navigateProblem(direction) {
   if (problems.length === 0) return;
 
   activeProblemIndex = (activeProblemIndex + direction + problems.length) % problems.length;
-  const target = problems[activeProblemIndex];
+  focusProblemNode(problems[activeProblemIndex]);
+}
+
+function focusProblemNode(target) {
+  if (!target) return;
+
   let targetRow = document.querySelector(`[data-id="${target.id}"] .tree-row`);
   if (!targetRow && (treeSearchQuery || hasActiveTreeFilters(treeAppliedFilters))) {
     treeSearchQuery = '';
@@ -1963,7 +2416,11 @@ function navigateProblem(direction) {
   }
   if (!targetRow) return;
 
-  targetRow.click();
+  const nodeItem = targetRow.closest('.tree-node-item');
+  const nodeData = nodeItem ? findNodeById(treeMockData, nodeItem.getAttribute('data-id')) : null;
+  if (nodeItem && nodeData) {
+    selectTreeRow(targetRow, nodeItem, nodeData, { allowDeselect: false });
+  }
   targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
   updateProblemPosition();
 }
@@ -2041,8 +2498,9 @@ function selectTreeRow(rowElement, nodeItem, nodeData, options = {}) {
 function findNodeById(nodes, id) {
   for (let node of nodes) {
     if (node.id === id) return node;
-    if (node.children && node.children.length > 0) {
-      const found = findNodeById(node.children, id);
+    const renderableChildren = getRenderableTreeChildren(node);
+    if (renderableChildren.length > 0) {
+      const found = findNodeById(renderableChildren, id);
       if (found) return found;
     }
   }

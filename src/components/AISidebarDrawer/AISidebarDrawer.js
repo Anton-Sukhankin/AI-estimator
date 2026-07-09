@@ -362,12 +362,40 @@ const initialChatWorkspace = {
 ]
 };
 
-let chatWorkspace = cloneValue(initialChatWorkspace);
-let isChatListExpanded = false;
+const CHAT_WORKSPACE_STORAGE_KEY = 'scost.aiChatWorkspace.v1';
+let chatWorkspace = loadChatWorkspaceFromStorage();
 
 function cloneValue(value) {
   if (typeof structuredClone === 'function') return structuredClone(value);
   return JSON.parse(JSON.stringify(value));
+}
+
+function loadChatWorkspaceFromStorage() {
+  try {
+    const rawWorkspace = window.localStorage?.getItem(CHAT_WORKSPACE_STORAGE_KEY);
+    if (!rawWorkspace) return cloneValue(initialChatWorkspace);
+
+    const parsedWorkspace = JSON.parse(rawWorkspace);
+    if (!parsedWorkspace || !Array.isArray(parsedWorkspace.chats) || parsedWorkspace.chats.length === 0) {
+      return cloneValue(initialChatWorkspace);
+    }
+
+    const hasActiveChat = parsedWorkspace.chats.some(chat => chat.id === parsedWorkspace.activeChatId);
+    return {
+      activeChatId: hasActiveChat ? parsedWorkspace.activeChatId : parsedWorkspace.chats[0].id,
+      chats: parsedWorkspace.chats
+    };
+  } catch (error) {
+    return cloneValue(initialChatWorkspace);
+  }
+}
+
+function persistChatWorkspace() {
+  try {
+    window.localStorage?.setItem(CHAT_WORKSPACE_STORAGE_KEY, JSON.stringify(chatWorkspace));
+  } catch (error) {
+    // localStorage может быть недоступен в приватном режиме; интерфейс остается рабочим в памяти страницы.
+  }
 }
 
 function getActiveChat() {
@@ -378,15 +406,12 @@ function getActiveChatMessages() {
   return getActiveChat()?.messages || [];
 }
 
-function getTotalUnreadCount() {
-  return chatWorkspace.chats.reduce((total, chat) => total + (Number(chat.unreadCount) || 0), 0);
-}
-
 function pushMessageToActiveChat(message) {
   const activeChat = getActiveChat();
   if (!activeChat) return;
   activeChat.messages.push(message);
   activeChat.updatedAt = message.timestamp;
+  persistChatWorkspace();
 }
 
 function escapeHtml(value) {
@@ -423,38 +448,45 @@ window.initAIDrawer = function() {
           <button class="btn-close-drawer" onclick="window.closeAIDrawer()" aria-label="Закрыть чат">×</button>
         </div>
 
-        <div class="chat-workspace-accordion" id="chat-workspace-accordion"></div>
+        <div class="ai-drawer-main">
+          <nav class="chat-workspace-accordion" id="chat-workspace-accordion" aria-label="Список чатов ИИ-сметчика"></nav>
 
-        <div class="ai-drawer-messages" id="ai-drawer-messages-list"></div>
+          <div class="ai-chat-thread">
+            <div class="ai-drawer-messages" id="ai-drawer-messages-list"></div>
 
-        <div class="typing-indicator-block" id="typing-indicator" style="display: none;">
-          <span class="typing-dot"></span>
-          <span class="typing-dot"></span>
-          <span class="typing-dot"></span>
-          <span class="typing-text">ИИ-сметчик думает...</span>
-        </div>
+            <div class="typing-indicator-block" id="typing-indicator" style="display: none;">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-text">ИИ-сметчик думает...</span>
+            </div>
 
-        <div class="ai-drawer-footer">
-          <div class="input-container">
-            <textarea class="ai-chat-textarea" id="ai-chat-input" placeholder="Задать вопрос сметчику..." rows="1"></textarea>
-            <button class="btn-attach-file" onclick="alert('Прикрепление файлов: выберите документ для добавления в контекст чата ИИ.')" title="Прикрепить файл" aria-label="Прикрепить файл">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <path d="M8.5 12.5 14.9 6.1a3.2 3.2 0 1 1 4.5 4.5L10.2 19.8a5 5 0 0 1-7.1-7.1l8.6-8.6a6.7 6.7 0 0 1 9.5 9.5l-8.6 8.6"></path>
-              </svg>
-            </button>
-            <button class="btn-send-message" id="btn-send-message-btn" aria-label="Отправить сообщение">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <path d="M4 11.8 20.2 4 16 20l-4.1-6.1L4 11.8Z"></path>
-                <path d="M11.9 13.9 20.2 4"></path>
-              </svg>
-            </button>
+            <div class="ai-drawer-footer">
+              <div class="input-container">
+                <textarea class="ai-chat-textarea" id="ai-chat-input" placeholder="Задать вопрос сметчику..." rows="1"></textarea>
+                <button class="btn-attach-file" onclick="alert('Прикрепление файлов: выберите документ для добавления в контекст чата ИИ.')" title="Прикрепить файл" aria-label="Прикрепить файл">
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path d="M8.5 12.5 14.9 6.1a3.2 3.2 0 1 1 4.5 4.5L10.2 19.8a5 5 0 0 1-7.1-7.1l8.6-8.6a6.7 6.7 0 0 1 9.5 9.5l-8.6 8.6"></path>
+                  </svg>
+                </button>
+                <button class="btn-send-message" id="btn-send-message-btn" aria-label="Отправить сообщение">
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path d="M4 11.8 20.2 4 16 20l-4.1-6.1L4 11.8Z"></path>
+                    <path d="M11.9 13.9 20.2 4"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
+
+        <div class="chat-create-modal-root" id="chat-create-modal-root"></div>
       </div>
     </div>
   `;
 
   setupResizeHandle();
+  setupOutsideClickClose();
   setupInputHandlers();
   updateAIDrawerContext();
   renderChatWorkspaceAccordion();
@@ -524,8 +556,6 @@ window.closeAIDrawer = function() {
 };
 
 function collapseChatWorkspaceAccordion() {
-  if (!isChatListExpanded) return;
-  isChatListExpanded = false;
   renderChatWorkspaceAccordion();
 }
 
@@ -537,59 +567,22 @@ function renderChatWorkspaceAccordion(options = {}) {
     ? root.querySelector('.chat-workspace-scroll')?.scrollTop || 0
     : 0;
   const activeChat = getActiveChat();
-  const otherChats = chatWorkspace.chats.filter(chat => chat.id !== activeChat?.id);
-  const totalUnreadCount = getTotalUnreadCount();
 
-  root.classList.toggle('is-expanded', isChatListExpanded);
   root.innerHTML = `
     <div class="chat-workspace-shell">
-      <button class="chat-workspace-header" type="button" aria-expanded="${isChatListExpanded}" onclick="window.toggleChatWorkspaceAccordion()">
-        <span class="chat-workspace-heading">
-          <span class="chat-workspace-title" title="${escapeHtml(activeChat?.title || 'Общий чат')}">${escapeHtml(activeChat?.title || 'Общий чат')}</span>
-        </span>
-        <span class="chat-workspace-header-actions" aria-hidden="true">
-          <span class="chat-workspace-indicators">
-            <span class="chat-workspace-count">
-              ${renderChatCountIcon()}
-              <span>${chatWorkspace.chats.length}</span>
-            </span>
-            ${totalUnreadCount > 0 ? `
-              <span class="chat-workspace-unread">
-                ${renderUnreadIcon()}
-                <span>${totalUnreadCount}</span>
-              </span>
-            ` : ''}
-          </span>
-          <span class="chat-workspace-chevron">
-            <svg viewBox="0 0 24 24" focusable="false">
-              <path d="m7 10 5 5 5-5"></path>
-            </svg>
-          </span>
-        </span>
+      <button class="chat-create-trigger" type="button" onclick="window.openCreateChatDialog()">
+        <span aria-hidden="true">+</span>
+        <span>Новый чат</span>
       </button>
-      ${isChatListExpanded ? `
-        <div class="chat-workspace-content">
-          <div class="chat-workspace-scroll">
-            <div class="chat-workspace-section-label">Текущий чат</div>
-            ${renderChatSessionRow(activeChat, true)}
-            <div class="chat-workspace-section-label">Другие чаты</div>
-            <div class="chat-workspace-list">
-              ${otherChats.map(chat => renderChatSessionRow(chat, false)).join('')}
-            </div>
-          </div>
-          <div class="chat-workspace-footer">
-            <button class="chat-create-trigger" type="button" onclick="window.openCreateChatDialog()">
-              <span aria-hidden="true">+</span>
-              <span>Создать новый чат</span>
-            </button>
-          </div>
+      <div class="chat-workspace-scroll">
+        <div class="chat-workspace-list">
+          ${chatWorkspace.chats.map(chat => renderChatSessionRow(chat, chat.id === activeChat?.id)).join('')}
         </div>
-      ` : ''}
+      </div>
     </div>
-    <div class="chat-create-modal-root" id="chat-create-modal-root"></div>
   `;
 
-  if (options.preserveScroll && isChatListExpanded) {
+  if (options.preserveScroll) {
     const scrollArea = root.querySelector('.chat-workspace-scroll');
     if (scrollArea) scrollArea.scrollTop = previousScrollTop;
   }
@@ -722,6 +715,7 @@ window.confirmEditChat = function(chatId) {
   if (!chat || !title) return;
 
   chat.title = title;
+  persistChatWorkspace();
   window.closeCreateChatDialog();
   renderChatWorkspaceAccordion();
 };
@@ -778,21 +772,12 @@ window.confirmDeleteChat = function(chatId) {
     chatWorkspace.activeChatId = chatWorkspace.chats[0].id;
   }
 
+  persistChatWorkspace();
   window.closeCreateChatDialog();
   renderChatWorkspaceAccordion();
   updateAIDrawerContext();
   renderChatMessages();
 };
-
-function renderChatCountIcon() {
-  return `
-    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-      <path d="M5 6.5h14a1.75 1.75 0 0 1 1.75 1.75v7.5A1.75 1.75 0 0 1 19 17.5h-7.4L7 20.25V17.5H5a1.75 1.75 0 0 1-1.75-1.75v-7.5A1.75 1.75 0 0 1 5 6.5Z"></path>
-      <path d="M7 10h10"></path>
-      <path d="M7 13.5h6.5"></path>
-    </svg>
-  `;
-}
 
 function renderUnreadIcon() {
   return `
@@ -819,20 +804,7 @@ function formatChatSessionDate(timestamp) {
   }).replace('.', '') + `, ${date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}`;
 }
 
-function formatChatSessionTime(timestamp) {
-  const date = new Date(timestamp);
-  if (Number.isNaN(date.getTime())) return '';
-
-  return date.toLocaleDateString('ru-RU', {
-    day: 'numeric',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit'
-  }).replace('.', '');
-}
-
 window.toggleChatWorkspaceAccordion = function() {
-  isChatListExpanded = !isChatListExpanded;
   renderChatWorkspaceAccordion();
 };
 
@@ -841,6 +813,7 @@ window.selectChatSession = function(chatId) {
   if (!selectedChat) return;
   selectedChat.unreadCount = 0;
   chatWorkspace.activeChatId = chatId;
+  persistChatWorkspace();
   renderChatWorkspaceAccordion({ preserveScroll: true });
   updateAIDrawerContext();
   renderChatMessages();
@@ -907,6 +880,7 @@ window.confirmCreateChat = function() {
     messages: []
   });
   chatWorkspace.activeChatId = chatId;
+  persistChatWorkspace();
 
   window.closeCreateChatDialog();
   renderChatWorkspaceAccordion();
@@ -1082,7 +1056,7 @@ function setupResizeHandle() {
   document.addEventListener('mousemove', (e) => {
     if (!isResizing) return;
     const newWidth = window.innerWidth - e.clientX;
-    if (newWidth >= 320 && newWidth <= 800) {
+    if (newWidth >= 670 && newWidth <= 1270) {
       drawer.style.width = `${newWidth}px`;
     }
   });
@@ -1092,6 +1066,23 @@ function setupResizeHandle() {
     isResizing = false;
     document.body.classList.remove('resizing-chat');
     handle.classList.remove('active');
+  });
+}
+
+function setupOutsideClickClose() {
+  if (window.__scostAIDrawerOutsideCloseBound) return;
+  window.__scostAIDrawerOutsideCloseBound = true;
+
+  document.addEventListener('mousedown', (event) => {
+    const drawer = document.getElementById('ai-drawer');
+    if (!drawer?.classList.contains('open')) return;
+
+    const trigger = document.getElementById('btn-trigger-ai-chat');
+    const clickedInsideDrawer = drawer.contains(event.target);
+    const clickedTrigger = trigger?.contains(event.target);
+
+    if (clickedInsideDrawer || clickedTrigger) return;
+    window.closeAIDrawer();
   });
 }
 

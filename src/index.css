@@ -221,6 +221,17 @@ button {
   display: block;
 }
 
+#pane-ai.active {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
+#tree-summary-cards-root {
+  flex: 0 0 auto;
+}
+
 .alert-banner {
   display: flex;
   align-items: center;
@@ -300,6 +311,7 @@ button {
   --split-handle-width: 16px;
   --split-left-width: 3fr;
   --split-right-width: 2fr;
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, var(--split-left-width)) var(--split-handle-width) minmax(0, var(--split-right-width));
   gap: 0;
@@ -380,7 +392,10 @@ body.split-resizing {
   font-size: 24px;
   line-height: 1;
   z-index: 999;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-fast), visibility var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .ai-chat-trigger-btn:hover {

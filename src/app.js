@@ -1,9 +1,9 @@
-﻿/* ==========================================================================
-   Р“Р›РћР‘РђР›Р¬РќР«Р™ РћР РљР•РЎРўР РђРўРћР  РџР РР›РћР–Р•РќРРЇ S.COST: Р”РР РР–Р•Р  РЎРћР‘Р«РўРР™
+/* ==========================================================================
+   ГЛОБАЛЬНЫЙ ОРКЕСТРАТОР ПРИЛОЖЕНИЯ S.COST: ДИРИЖЕР СОБЫТИЙ
    S.Cost / src / app.js
    ========================================================================== */
 
-// Р“Р»РѕР±Р°Р»СЊРЅС‹Рµ СЃСЃС‹Р»РєРё РЅР° DOM-СЌР»РµРјРµРЅС‚С‹ РѕР±С‰РµРіРѕ РєР°СЂРєР°СЃР° S.Cost
+// Глобальные ссылки на DOM-элементы общего каркаса S.Cost
 const DOM = {
   tabStandard: document.getElementById('tab-standard'),
   tabAI: document.getElementById('tab-ai'),
@@ -24,7 +24,7 @@ function runAppStep(label, action) {
   }
 }
 
-// РРќРР¦РРђР›РР—РђР¦РРЇ РџР РР›РћР–Р•РќРРЇ
+// ИНИЦИАЛИЗАЦИЯ ПРИЛОЖЕНИЯ
 document.addEventListener('DOMContentLoaded', () => {
   console.log('S.Cost App: initializing application shell...');
 
@@ -54,18 +54,18 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * РЈСЃС‚Р°РЅРѕРІРєР° Р±Р°Р·РѕРІРѕРіРѕ РґРµРјРѕРЅСЃС‚СЂР°С†РёРѕРЅРЅРѕРіРѕ СЃРѕСЃС‚РѕСЏРЅРёСЏ РЅРµРєРѕРјРїР»РµРєС‚Р°/РѕС€РёР±РѕРє
+ * Установка базового демонстрационного состояния некомплекта/ошибок
  */
 function setInitialErrorState() {
-  console.log('S.Cost App: РЈСЃС‚Р°РЅРѕРІРєР° Р±Р°Р·РѕРІРѕРіРѕ СЃРѕСЃС‚РѕСЏРЅРёСЏ РѕС€РёР±РѕРє...');
+  console.log('S.Cost App: Установка базового состояния ошибок...');
   
-  // РџРѕРєР°Р·С‹РІР°РµРј РјРёРіР°СЋС‰СѓСЋ С‚РѕС‡РєСѓ Р°Р»РµСЂС‚Р° РЅР° РєРЅРѕРїРєРµ РР-РІРєР»Р°РґРєРё
+  // Показываем мигающую точку алерта на кнопке ИИ-вкладки
   if (DOM.aiAlertDot) DOM.aiAlertDot.style.display = 'inline-flex';
   
 }
 
 /**
- * Р›РѕРіРёРєР° РїРµСЂРµРєР»СЋС‡РµРЅРёСЏ РѕСЃРЅРѕРІРЅС‹С… РІРєР»Р°РґРѕРє (Р’РєР»Р°РґРєР° 1 vs Р’РєР»Р°РґРєР° 2)
+ * Логика переключения основных вкладок (Вкладка 1 vs Вкладка 2)
  */
 function setupTabSwitcher() {
   DOM.tabStandard.addEventListener('click', () => {
@@ -89,14 +89,14 @@ function switchTab(tabName) {
     DOM.paneStandard.classList.remove('active');
     DOM.paneAI.classList.add('active');
     
-    // РЎРєСЂС‹РІР°РµРј РєСЂР°СЃРЅС‹Р№ Р°Р»РµСЂС‚-РїСѓР»СЊСЃР°С‚РѕСЂ РЅР° РєРЅРѕРїРєРµ РІРєР»Р°РґРєРё РїСЂРё РµС‘ РїРѕСЃРµС‰РµРЅРёРё
+    // Скрываем красный алерт-пульсатор на кнопке вкладки при её посещении
     DOM.aiAlertDot.style.display = 'none';
   }
-  console.log(`S.Cost App: РџРµСЂРµРєР»СЋС‡РµРЅРёРµ РЅР° РІРєР»Р°РґРєСѓ [${tabName}]`);
+  console.log(`S.Cost App: Переключение на вкладку [${tabName}]`);
 }
 
 /**
- * РџРµСЂРµС‚Р°СЃРєРёРІР°РЅРёРµ СЂР°Р·РґРµР»РёС‚РµР»СЏ РјРµР¶РґСѓ РґРµСЂРµРІРѕРј РґРѕРєСѓРјРµРЅС‚РѕРІ Рё РїСЂР°РІРѕР№ СЂР°Р±РѕС‡РµР№ РѕР±Р»Р°СЃС‚СЊСЋ.
+ * Перетаскивание разделителя между деревом документов и правой рабочей областью.
  */
 function setupSplitLayoutResize() {
   const layout = document.querySelector('.ai-split-layout');
@@ -190,27 +190,27 @@ function setupSplitLayoutResize() {
 }
 
 /**
- * Р“Р»РѕР±Р°Р»СЊРЅС‹Р№ РјРѕСЃС‚ СЃРІСЏР·Рё РјРµР¶РґСѓ РєРѕРјРїРѕРЅРµРЅС‚Р°РјРё (Event Bridge)
+ * Глобальный мост связи между компонентами (Event Bridge)
  */
 function setupEventBridge() {
   
-  // Рђ) РљР»РёРє РїРѕ С„Р°Р№Р»Сѓ РІ Р”РµСЂРµРІРµ (РЎР»РµРІР°) РѕР±РЅРѕРІР»СЏРµС‚ РџР°РЅРµР»СЊ РњРµС‚Р°РґР°РЅРЅС‹С… (РЎРїСЂР°РІР°)
+  // А) Клик по файлу в Дереве (Слева) обновляет Панель Метаданных (Справа)
   if (window.onFileSelected) {
     window.onFileSelected((selectedNode) => {
       if (selectedNode) {
-        console.log(`Event Bridge: Р’С‹Р±СЂР°РЅ С„Р°Р№Р» [${selectedNode.name}]. РћР±РЅРѕРІР»СЏРµРј РїР°РЅРµР»СЊ...`);
+        console.log(`Event Bridge: Выбран файл [${selectedNode.name}]. Обновляем панель...`);
         updateSelectedNodeDetails(selectedNode);
         return;
       }
 
-      console.log('Event Bridge: Р’С‹Р±РѕСЂ С„Р°Р№Р»Р° СЃРЅСЏС‚. Р’РѕР·РІСЂР°С‰Р°РµРј РїСѓСЃС‚РѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ РїР°РЅРµР»Рё.');
+      console.log('Event Bridge: Выбор файла снят. Возвращаем пустое состояние панели.');
       if (window.initMetadataPanel) {
         window.initMetadataPanel();
       }
     });
   }
 
-  // Р‘) РљР»РёРє РЅР° РїР»Р°РІР°СЋС‰СѓСЋ РєСЂСѓРіР»СѓСЋ РєРЅРѕРїРєСѓ РІС‹Р·С‹РІР°РµС‚ РР-С‡Р°С‚ (Drawer)
+  // Б) Клик на плавающую круглую кнопку вызывает ИИ-чат (Drawer)
   DOM.btnTriggerAIChat.addEventListener('click', () => {
     if (window.toggleAIDrawer) window.toggleAIDrawer();
   });
@@ -218,18 +218,18 @@ function setupEventBridge() {
 }
 
 /**
- * Р“Р»РѕР±Р°Р»СЊРЅР°СЏ РёРјРёС‚Р°С†РёСЏ/РЎРёРјСѓР»СЏС‚РѕСЂ РїСЂРѕС…РѕР¶РґРµРЅРёСЏ Р РђР“-РїР°Р№РїР»Р°Р№РЅР° РїРѕ РІСЃРµРјСѓ РґРµСЂРµРІСѓ С„Р°Р№Р»РѕРІ
+ * Глобальная имитация/Симулятор прохождения РАГ-пайплайна по всему дереву файлов
  */
 function triggerRAGPipelineSim() {
   if (isSimulating) {
-    alert("РЎРёРјСѓР»СЏС†РёСЏ Р РђР“-РїР°Р№РїР»Р°Р№РЅР° СѓР¶Рµ Р·Р°РїСѓС‰РµРЅР°. РџРѕР¶Р°Р»СѓР№СЃС‚Р°, РґРѕР¶РґРёС‚РµСЃСЊ РµРµ РѕРєРѕРЅС‡Р°РЅРёСЏ.");
+    alert("Симуляция РАГ-пайплайна уже запущена. Пожалуйста, дождитесь ее окончания.");
     return;
   }
 
   isSimulating = true;
-  console.log('РЎРёРјСѓР»СЏС‚РѕСЂ: Р—Р°РїСѓСЃРє Р РђР“-РїР°Р№РїР»Р°Р№РЅР° РїРѕ РІСЃРµРјСѓ РґРµСЂРµРІСѓ...');
+  console.log('Симулятор: Запуск РАГ-пайплайна по всему дереву...');
 
-  // 3. РџРµСЂРµРІРѕРґРёРј РІСЃРµ СѓР·Р»С‹ РґРµСЂРµРІР° РІ СЃРѕСЃС‚РѕСЏРЅРёРµ Unpack: loading, РѕСЃС‚Р°Р»СЊРЅРѕРµ РІ РѕС‡РµСЂРµРґРё (gray)
+  // 3. Переводим все узлы дерева в состояние Unpack: loading, остальное в очереди (gray)
   forEachNode(window.treeMockData, (node) => {
     node.pipeline_status.unpack = 'loading';
     node.pipeline_status.read = 'gray';
@@ -238,7 +238,7 @@ function triggerRAGPipelineSim() {
   window.reRenderTree();
   updateActiveNodeMetadata();
 
-  // 4. РЁР°Рі 2: Р§РµСЂРµР· 1200РјСЃ РїРµСЂРµС…РѕРґРёРј Рє С‡С‚РµРЅРёСЋ (Unpack -> green, Read -> loading)
+  // 4. Шаг 2: Через 1200мс переходим к чтению (Unpack -> green, Read -> loading)
   setTimeout(() => {
     forEachNode(window.treeMockData, (node) => {
       node.pipeline_status.unpack = 'green';
@@ -248,7 +248,7 @@ function triggerRAGPipelineSim() {
     updateActiveNodeMetadata();
   }, 1200);
 
-  // 5. РЁР°Рі 3: Р§РµСЂРµР· 2400РјСЃ РїРµСЂРµС…РѕРґРёРј Рє РєРѕРјРїР»РµРєС‚РЅРѕСЃС‚Рё (Read -> green/yellow, Check -> loading)
+  // 5. Шаг 3: Через 2400мс переходим к комплектности (Read -> green/yellow, Check -> loading)
   setTimeout(() => {
     forEachNode(window.treeMockData, (node) => {
       node.pipeline_status.read = 'green';
@@ -258,27 +258,27 @@ function triggerRAGPipelineSim() {
     updateActiveNodeMetadata();
   }, 2400);
 
-  // 6. РЁР°Рі 4: Р§РµСЂРµР· 3600РјСЃ Р·Р°РІРµСЂС€Р°РµРј РІСЃС‘ РїРѕР»РЅС‹Рј СѓСЃРїРµС…РѕРј (Check -> green)
+  // 6. Шаг 4: Через 3600мс завершаем всё полным успехом (Check -> green)
   setTimeout(() => {
     forEachNode(window.treeMockData, (node) => {
       node.pipeline_status.check = 'green';
-      node.ai_metadata.error_message = null; // Р’СЃРµ РѕС€РёР±РєРё СѓСЃС‚СЂР°РЅРµРЅС‹!
+      node.ai_metadata.error_message = null; // Все ошибки устранены!
       
       if (node.metadata_details) {
-        // Р”РѕР±Р°РІР»СЏРµРј РєСЂР°СЃРёРІС‹Р№ Р»РѕРі РѕР± СѓСЃРїРµС€РЅРѕРј РїРѕРІС‚РѕСЂРЅРѕРј РїРµСЂРµСЂР°СЃС‡РµС‚Рµ
+        // Добавляем красивый лог об успешном повторном перерасчете
         node.metadata_details.logs.push({
           time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
-          stage: "РљРѕРјРїР»РµРєС‚РЅРѕСЃС‚СЊ",
+          stage: "Комплектность",
           status: "green",
-          text: "РџРѕРІС‚РѕСЂРЅР°СЏ РїРµСЂРµРїСЂРѕРІРµСЂРєР° РєРѕРјРїР»РµРєС‚РЅРѕСЃС‚Рё РїСЂРѕР№РґРµРЅР° СѓСЃРїРµС€РЅРѕ. РћС€РёР±РєРё СѓСЃС‚СЂР°РЅРµРЅС‹."
+          text: "Повторная перепроверка комплектности пройдена успешно. Ошибки устранены."
         });
         
-        // РџРµСЂРµРІРѕРґРёРј РєРѕРјРїР»Р°РµРЅСЃ-С‚СЂРµР±РѕРІР°РЅРёСЏ РІ Р·РµР»РµРЅС‹Р№
+        // Переводим комплаенс-требования в зеленый
         if (node.metadata_details.compliance) {
           node.metadata_details.compliance.forEach(c => c.status = 'green');
         }
 
-        // РџРµСЂРµРІРѕРґРёРј РІСЃРµ РєСЂРѕСЃСЃ-СЃСЃС‹Р»РєРё РІ РЅР°Р№РґРµРЅРЅС‹Рµ
+        // Переводим все кросс-ссылки в найденные
         if (node.metadata_details.crossLinks) {
           node.metadata_details.crossLinks.forEach(l => l.status = 'green');
         }
@@ -287,19 +287,19 @@ function triggerRAGPipelineSim() {
 
     window.reRenderTree();
     
-    // РЎРєСЂС‹РІР°РµРј РєСЂР°СЃРЅС‹Р№ РїСѓР»СЊСЃР°С‚РѕСЂ РЅР° РєРЅРѕРїРєРµ РІРєР»Р°РґРєРё
+    // Скрываем красный пульсатор на кнопке вкладки
     if (DOM.aiAlertDot) DOM.aiAlertDot.style.display = 'none';
 
-    // РћР±РЅРѕРІР»СЏРµРј РѕС‚РєСЂС‹С‚СѓСЋ РїР°РЅРµР»СЊ РјРµС‚Р°РґР°РЅРЅС‹С…
+    // Обновляем открытую панель метаданных
     updateActiveNodeMetadata();
 
     isSimulating = false;
-    console.log('РЎРёРјСѓР»СЏС‚РѕСЂ: Р“Р»РѕР±Р°Р»СЊРЅР°СЏ РїРµСЂРµРїСЂРѕРІРµСЂРєР° Р·Р°РІРµСЂС€РµРЅР° СѓСЃРїРµС…РѕРј.');
+    console.log('Симулятор: Глобальная перепроверка завершена успехом.');
   }, 3800);
 }
 
 /**
- * Р›РѕРєР°Р»СЊРЅР°СЏ РёРјРёС‚Р°С†РёСЏ/РЎРёРјСѓР»СЏС‚РѕСЂ РїРѕРІС‚РѕСЂРЅРѕРіРѕ С‡С‚РµРЅРёСЏ РѕРґРЅРѕРіРѕ РєРѕРЅРєСЂРµС‚РЅРѕРіРѕ С„Р°Р№Р»Р°
+ * Локальная имитация/Симулятор повторного чтения одного конкретного файла
  */
 window.triggerFileRecalc = function(nodeId) {
   if (localSimulating[nodeId]) {
@@ -404,24 +404,24 @@ function finalizeLocalRecalcNode(node) {
 window.triggerRAGPipelineSim = triggerRAGPipelineSim;
 
 /**
- * РђРІС‚Рѕ-С„РѕРєСѓСЃРёСЂРѕРІРєР° РЅР° РїРµСЂРІРѕР№ РѕС€РёР±РєРµ РІ РґРµСЂРµРІРµ
+ * Авто-фокусировка на первой ошибке в дереве
  */
 function focusFirstErrorInTree() {
-  console.log('РЎРёРјСѓР»СЏС‚РѕСЂ: РђРІС‚Рѕ-СЂР°СЃРєСЂС‹С‚РёРµ РґРµСЂРµРІР° РЅР° РїРµСЂРІРѕРј С„Р°Р№Р»Рµ СЃ РѕС€РёР±РєРѕР№...');
+  console.log('Симулятор: Авто-раскрытие дерева на первом файле с ошибкой...');
   
-  // РС‰РµРј РїРµСЂРІС‹Р№ РїСЂРѕР±Р»РµРјРЅС‹Р№ С„Р°Р№Р». Р’ РЅР°С€РµРј СЃС‚РµР№С‚Рµ СЌС‚Рѕ xlsx СЃРјРµС‚Р° (node_1_2)
+  // Ищем первый проблемный файл. В нашем стейте это xlsx смета (node_1_2)
   const targetRow = document.querySelector('[data-id="node_1_2"] .tree-row');
   if (targetRow) {
-    // РЎРёРјСѓР»РёСЂСѓРµРј РєР»РёРє РїРѕ СЃС‚СЂРѕРєРµ РґР»СЏ РІС‹РґРµР»РµРЅРёСЏ Рё РѕР±РЅРѕРІР»РµРЅРёСЏ РїР°РЅРµР»Рё
+    // Симулируем клик по строке для выделения и обновления панели
     targetRow.click();
-    // РџР»Р°РІРЅРѕ СЃРєСЂРѕР»Р»РёРј Рє СЌР»РµРјРµРЅС‚Сѓ
+    // Плавно скроллим к элементу
     targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 }
 
 /**
- * РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїРµСЂРµРІРѕРґРёС‚ РѕР±С‰РёРµ СЃС‚Р°С‚СѓСЃС‹ Gate Keeper Рё РЁР°РїРєРё РІ РЈСЃРїРµС€РЅРѕ,
- * РµСЃР»Рё РІСЃРµ С„Р°Р№Р»С‹ РІ РґРµСЂРµРІРµ СѓСЃРїРµС€РЅРѕ РїСЂРѕС€Р»Рё РїР°Р№РїР»Р°Р№РЅ.
+ * Автоматически переводит общие статусы Gate Keeper и Шапки в Успешно,
+ * если все файлы в дереве успешно прошли пайплайн.
  */
 function checkOverallStatus() {
   let hasErrors = false;
@@ -435,7 +435,7 @@ function checkOverallStatus() {
   });
 
   if (!hasErrors) {
-    console.log("РЎРёРјСѓР»СЏС‚РѕСЂ: Р’СЃРµ С„Р°Р№Р»С‹ С‡РёСЃС‚С‹! РџРµСЂРµРІРѕРґРёРј РѕР±С‰РёРµ СЃС‚Р°С‚СѓСЃС‹ Gate Keeper РІ РЈСЃРїРµС€РЅРѕ.");
+    console.log("Симулятор: Все файлы чисты! Переводим общие статусы Gate Keeper в Успешно.");
     
     if (DOM.aiAlertDot) DOM.aiAlertDot.style.display = 'none';
 
@@ -443,7 +443,7 @@ function checkOverallStatus() {
 }
 
 /**
- * Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Р№ РјРµС‚РѕРґ РґР»СЏ РѕР±РЅРѕРІР»РµРЅРёСЏ РІС‹Р±СЂР°РЅРЅРѕР№ РїР°РЅРµР»Рё
+ * Вспомогательный метод для обновления выбранной панели
  */
 function updateActiveNodeMetadata() {
   if (window.activeTreeNodeId) {
@@ -468,7 +468,7 @@ function updateSelectedNodeDetails(selectedNode) {
 }
 
 /**
- * Р РµРєСѓСЂСЃРёРІРЅС‹Р№ РїРѕРёСЃРє РѕР±СЉРµРєС‚Р° СѓР·Р»Р° РІ СЃС‚СЂСѓРєС‚СѓСЂРµ РїРѕ ID
+ * Рекурсивный поиск объекта узла в структуре по ID
  */
 function findNodeById(nodes, id) {
   for (let node of nodes) {
@@ -482,7 +482,7 @@ function findNodeById(nodes, id) {
 }
 
 /**
- * Р РµРєСѓСЂСЃРёРІРЅС‹Р№ РѕР±С…РѕРґ РІСЃРµС… СѓР·Р»РѕРІ РґРµСЂРµРІР°
+ * Рекурсивный обход всех узлов дерева
  */
 function forEachNode(nodes, callback) {
   for (let node of nodes) {
@@ -493,6 +493,6 @@ function forEachNode(nodes, callback) {
   }
 }
 
-// Р—Р°РЅРѕСЃРёРј РѕСЂРєРµСЃС‚СЂР°С‚РѕСЂ РІ РіР»РѕР±Р°Р»СЊРЅСѓСЋ РѕР±Р»Р°СЃС‚СЊ РІРёРґРёРјРѕСЃС‚Рё
+// Заносим оркестратор в глобальную область видимости
 window.DOM = DOM;
 window.switchTab = switchTab;

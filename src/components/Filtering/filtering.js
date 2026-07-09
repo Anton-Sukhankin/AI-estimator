@@ -12,12 +12,6 @@
     { value: 'gray', label: 'В очереди', tone: 'gray' }
   ];
 
-  const STAGE_LABELS = {
-    unpack: 'Распаковка',
-    read: 'Чтение',
-    check: 'Комплектность'
-  };
-
   const STATUS_LABELS = {
     red: 'Ошибка',
     yellow: 'Требует проверки',
@@ -28,7 +22,6 @@
 
   const FILTER_GROUPS = [
     { key: 'status', title: 'По статусу обработки' },
-    { key: 'pipeline', title: 'По этапу ИИ-анализа' },
     { key: 'semantic', title: 'По смысловому типу документа' },
     { key: 'uploader', title: 'По автору загрузки / ФИО' },
     { key: 'format', title: 'По техническому формату файла' }
@@ -38,7 +31,7 @@
   let draftFilters = {};
   let appliedFilters = {};
   let filterOptions = {};
-  let openGroups = new Set(['status', 'pipeline']);
+  let openGroups = new Set(['status']);
   const applyCallbacks = [];
 
   function ensureFilteringRoot() {
@@ -272,7 +265,6 @@
   function buildFilterOptions(nodes) {
     const buckets = {
       status: new Map(),
-      pipeline: new Map(),
       semantic: new Map(),
       uploader: new Map(),
       format: new Map()
@@ -284,16 +276,6 @@
 
       addOption(buckets.status, metadata.status.overall, getStatusLabel(metadata.status.overall), metadata.status.overall);
 
-      (metadata.pipeline.stages || []).forEach(stage => {
-        const value = `${stage.key}:${stage.status}`;
-        addOption(
-          buckets.pipeline,
-          value,
-          `${stage.label || STAGE_LABELS[stage.key] || stage.key}: ${getStatusLabel(stage.status)}`,
-          stage.status
-        );
-      });
-
       addOption(buckets.semantic, metadata.semantic_type.key, metadata.semantic_type.label);
       addOption(buckets.uploader, metadata.uploaded_by.filter_key, metadata.uploaded_by.short_name || metadata.uploaded_by.full_name);
       addOption(buckets.format, metadata.technical_format.category, metadata.technical_format.label);
@@ -304,7 +286,6 @@
         ...option,
         count: buckets.status.get(option.value)?.count || 0
       })),
-      pipeline: sortOptions(Array.from(buckets.pipeline.values())),
       semantic: sortOptions(Array.from(buckets.semantic.values())),
       uploader: sortOptions(Array.from(buckets.uploader.values())),
       format: sortOptions(Array.from(buckets.format.values()))
